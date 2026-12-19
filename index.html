@@ -3,189 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master Carton Packing & CBM Calculator (With 2D Layout)</title>
-  <meta name="description" content="Free online master carton packing calculator. Automatically find the optimal box orientation, max units per carton, CBM, and chargeable volumetric weight for FBA and freight shipping.">
-  <style>
-    :root {
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent-bg: #eff6ff;
-      --success: #16a34a;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding: 20px 16px 60px;
-    }
-    .container { max-width: 1000px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 28px; }
-    header h1 { font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    header p { color: var(--muted); font-size: 0.98rem; max-width: 640px; margin: 0 auto; }
-
-    /* 广告位占位样式（上线挂 AdSense 时直接替换） */
-    .ad-slot {
-      background: #f1f5f9;
-      border: 1px dashed #cbd5e1;
-      color: #94a3b8;
-      text-align: center;
-      padding: 16px;
-      margin: 20px 0;
-      border-radius: 8px;
-      font-size: 0.85rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 24px;
-      align-items: start;
-    }
-    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .unit-toggle {
-      display: inline-flex;
-      background: #e2e8f0;
-      border-radius: 6px;
-      padding: 2px;
-    }
-    .unit-btn {
-      border: none;
-      background: transparent;
-      padding: 4px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border-radius: 4px;
-      cursor: pointer;
-      color: var(--muted);
-    }
-    .unit-btn.active { background: #fff; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
-
-    .input-group { margin-bottom: 18px; }
-    .input-label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
-    .dim-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .field { position: relative; }
-    .field span {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.78rem;
-      color: var(--muted);
-      pointer-events: none;
-    }
-    input, select {
-      width: 100%;
-      padding: 9px 32px 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.15s;
-    }
-    input:focus, select:focus { border-color: var(--primary); }
-    select { padding-right: 10px; background: #fff; }
-
-    /* 结果区 */
-    .hero-metric {
-      background: var(--accent-bg);
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 18px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .hero-metric .label { font-size: 0.85rem; color: #1e40af; font-weight: 600; }
-    .hero-metric .value { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1.15; margin: 4px 0; }
-    .hero-metric .sub { font-size: 0.85rem; color: #3b82f6; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .stat-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-    }
-    .stat-box .s-label { font-size: 0.78rem; color: var(--muted); }
-    .stat-box .s-val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
-    .badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 700;
-      margin-left: 4px;
-      vertical-align: middle;
-    }
-    .badge-warn { background: #fef3c7; color: #b45309; }
-    .badge-ok { background: #dcfce7; color: #15803d; }
-
-    .svg-wrap {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px;
-      background: #fff;
-      text-align: center;
-    }
-    .svg-caption { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
-    svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
-
-    /* SEO FAQ 区 */
-    .faq { margin-top: 36px; }
-    .faq h2 { font-size: 1.25rem; margin-bottom: 14px; }
-    .faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 12px;
-    }
-    .faq-item h3 { font-size: 1rem; margin-bottom: 6px; }
-    .faq-item p { font-size: 0.9rem; color: var(--muted); }
-  </style>
+  <title>Master Carton Packing & CBM Calculator | BoxFitCalc</title>
+  <meta name="description" content="Free online master carton packing calculator. Automatically find the optimal box orientation, max units per carton, CBM, and chargeable volumetric weight.">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="brand">BoxFitCalc</a>
+      <div class="nav-links">
+        <a href="/" class="active">Carton Packing</a>
+        <a href="fba-profit.html">FBA Profit & ACOS</a>
+        <a href="container-cbm.html">Container & Pallet</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
     <header>
       <h1>Master Carton Packing & CBM Calculator</h1>
       <p>Automatically calculate the optimal box orientation, maximum units per master carton, space utilization, and chargeable volumetric weight.</p>
     </header>
 
-    <div class="ad-slot">AdSense Banner Slot (Responsive Display Ad)</div>
+    <div class="ad-slot">AdSense Responsive Banner Slot</div>
 
     <div class="grid">
-      <!-- 左侧输入区 -->
       <div class="card">
         <div class="section-title">
           <span>Dimensions & Weight</span>
@@ -224,10 +66,10 @@
           </div>
         </div>
 
-        <div class="input-group" style="margin-bottom: 0;">
-          <label class="input-label">Volumetric Weight Divisor (Carrier Standard)</label>
+        <div class="input-group" style="margin-bottom:0;">
+          <label class="input-label">Volumetric Weight Divisor</label>
           <select id="divisor" onchange="calc()">
-            <option value="5000">5000 (DHL / FedEx / UPS Air Express - cm)</option>
+            <option value="5000">5000 (DHL / FedEx / UPS Air - cm)</option>
             <option value="6000">6000 (Air Freight / Special Line - cm)</option>
             <option value="139">139 (US Express / FBA - inches)</option>
             <option value="166">166 (US Standard Air - inches)</option>
@@ -235,7 +77,6 @@
         </div>
       </div>
 
-      <!-- 右侧结果区 -->
       <div class="card">
         <div class="hero-metric">
           <div class="label">OPTIMAL PACKING CAPACITY</div>
@@ -244,26 +85,14 @@
         </div>
 
         <div class="stats-grid">
-          <div class="stat-box">
-            <div class="s-label">Space Utilization</div>
-            <div class="s-val" id="resUtil">0%</div>
-          </div>
-          <div class="stat-box">
-            <div class="s-label">Carton Volume (CBM)</div>
-            <div class="s-val" id="resCbm">0.000 m³</div>
-          </div>
-          <div class="stat-box">
-            <div class="s-label">Gross Actual Weight</div>
-            <div class="s-val" id="resActWt">0 kg</div>
-          </div>
-          <div class="stat-box">
-            <div class="s-label">Volumetric Weight</div>
-            <div class="s-val" id="resVolWt">0 kg</div>
-          </div>
+          <div class="stat-box"><div class="s-label">Space Utilization</div><div class="s-val" id="resUtil">0%</div></div>
+          <div class="stat-box"><div class="s-label">Carton Volume (CBM)</div><div class="s-val" id="resCbm">0.000 m³</div></div>
+          <div class="stat-box"><div class="s-label">Gross Actual Weight</div><div class="s-val" id="resActWt">0 kg</div></div>
+          <div class="stat-box"><div class="s-label">Volumetric Weight</div><div class="s-val" id="resVolWt">0 kg</div></div>
         </div>
 
         <div class="svg-wrap">
-          <div class="svg-caption" id="svgCaption">Top-Down Layer View (1 Layer)</div>
+          <div class="svg-caption" id="svgCaption">Top-Down Layer View</div>
           <svg id="packSvg" viewBox="0 0 360 220" width="360" height="220"></svg>
         </div>
       </div>
@@ -276,118 +105,72 @@
         <p>It automatically tests all 6 possible 3D rotations of your product box inside the master carton and selects the layout that maximizes total units per carton.</p>
       </div>
       <div class="faq-item">
-        <h3>What is Chargeable Weight (Actual vs. Volumetric)?</h3>
-        <p>Carriers like DHL, UPS, FedEx, and Amazon FBA charge based on whichever is greater: the physical gross weight or the volumetric (dimensional) weight calculated from the carton's dimensions.</p>
+        <h3>What is Chargeable Weight?</h3>
+        <p>Carriers like DHL, UPS, FedEx, and Amazon FBA charge based on whichever is greater: actual gross weight or volumetric (dimensional) weight.</p>
       </div>
     </section>
   </div>
 
+  <footer>
+    <p>&copy; 2026 BoxFitCalc.com · Free E-Commerce & Logistics Calculators</p>
+    <div style="margin-top:8px;">
+      <a href="/">Carton Packing</a>
+      <a href="fba-profit.html">FBA Profit</a>
+      <a href="container-cbm.html">Container CBM</a>
+      <a href="privacy.html">Privacy Policy & About</a>
+    </div>
+  </footer>
+
   <script>
     let unit = 'metric';
-
     function setUnit(newUnit) {
       if (unit === newUnit) return;
       unit = newUnit;
       document.getElementById('btnMetric').classList.toggle('active', unit === 'metric');
       document.getElementById('btnImperial').classList.toggle('active', unit === 'imperial');
-
-      const lenText = unit === 'metric' ? 'cm' : 'in';
-      const wtText = unit === 'metric' ? 'kg' : 'lb';
-      document.querySelectorAll('.u-len').forEach(el => el.textContent = lenText);
-      document.querySelectorAll('.u-wt').forEach(el => el.textContent = wtText);
-
-      // 自动切换默认除数
+      document.querySelectorAll('.u-len').forEach(el => el.textContent = unit === 'metric' ? 'cm' : 'in');
+      document.querySelectorAll('.u-wt').forEach(el => el.textContent = unit === 'metric' ? 'kg' : 'lb');
       document.getElementById('divisor').value = unit === 'metric' ? '5000' : '139';
       calc();
     }
-
     function calc() {
-      const cL = parseFloat(document.getElementById('cL').value) || 0;
-      const cW = parseFloat(document.getElementById('cW').value) || 0;
-      const cH = parseFloat(document.getElementById('cH').value) || 0;
-      const pL = parseFloat(document.getElementById('pL').value) || 0;
-      const pW = parseFloat(document.getElementById('pW').value) || 0;
-      const pH = parseFloat(document.getElementById('pH').value) || 0;
-      const pWeight = parseFloat(document.getElementById('pWeight').value) || 0;
-      const cWeight = parseFloat(document.getElementById('cWeight').value) || 0;
-      const divisor = parseFloat(document.getElementById('divisor').value) || 5000;
+      const cL = +document.getElementById('cL').value || 0, cW = +document.getElementById('cW').value || 0, cH = +document.getElementById('cH').value || 0;
+      const pL = +document.getElementById('pL').value || 0, pW = +document.getElementById('pW').value || 0, pH = +document.getElementById('pH').value || 0;
+      const pWeight = +document.getElementById('pWeight').value || 0, cWeight = +document.getElementById('cWeight').value || 0;
+      const divisor = +document.getElementById('divisor').value || 5000;
+      if (cL<=0||cW<=0||cH<=0||pL<=0||pW<=0||pH<=0) return;
 
-      if (cL <= 0 || cW <= 0 || cH <= 0 || pL <= 0 || pW <= 0 || pH <= 0) return;
-
-      // 测试全部 6 种 3D 摆放方向
-      const perms = [
-        [pL, pW, pH], [pL, pH, pW],
-        [pW, pL, pH], [pW, pH, pL],
-        [pH, pL, pW], [pH, pW, pL]
-      ];
-
-      let best = { total: 0, nx: 0, ny: 0, nz: 0, dx: 0, dy: 0, dz: 0 };
-      perms.forEach(([dx, dy, dz]) => {
-        const nx = Math.floor(cL / dx);
-        const ny = Math.floor(cW / dy);
-        const nz = Math.floor(cH / dz);
-        const total = nx * ny * nz;
-        if (total > best.total) {
-          best = { total, nx, ny, nz, dx, dy, dz };
-        }
+      const perms = [[pL,pW,pH],[pL,pH,pW],[pW,pL,pH],[pW,pH,pL],[pH,pL,pW],[pH,pW,pL]];
+      let best = { total:0, nx:0, ny:0, nz:0, dx:0, dy:0, dz:0 };
+      perms.forEach(([dx,dy,dz]) => {
+        const nx = Math.floor(cL/dx), ny = Math.floor(cW/dy), nz = Math.floor(cH/dz);
+        if (nx*ny*nz > best.total) best = { total: nx*ny*nz, nx, ny, nz, dx, dy, dz };
       });
 
-      const cartonVol = cL * cW * cH;
-      const usedVol = best.total * (pL * pW * pH);
-      const util = cartonVol > 0 ? ((usedVol / cartonVol) * 100).toFixed(1) : 0;
-
-      const cbm = unit === 'metric'
-        ? (cartonVol / 1000000).toFixed(4)
-        : (cartonVol * 0.0000163871).toFixed(4);
-
-      const actWt = (best.total * pWeight + cWeight);
-      const volWt = cartonVol / divisor;
-      const wtUnit = unit === 'metric' ? 'kg' : 'lb';
+      const cartonVol = cL*cW*cH, usedVol = best.total*(pL*pW*pH);
+      const util = ((usedVol/cartonVol)*100).toFixed(1);
+      const cbm = unit === 'metric' ? (cartonVol/1e6).toFixed(4) : (cartonVol*0.0000163871).toFixed(4);
+      const actWt = best.total*pWeight + cWeight, volWt = cartonVol/divisor;
+      const wtU = unit === 'metric' ? 'kg' : 'lb';
 
       document.getElementById('resTotal').textContent = `${best.total} units`;
-      document.getElementById('resLayout').textContent =
-        `${best.nx} × ${best.ny} per layer · ${best.nz} layers high (Box: ${best.dx}×${best.dy}×${best.dz})`;
+      document.getElementById('resLayout').textContent = `${best.nx} × ${best.ny} per layer · ${best.nz} layers high (Box: ${best.dx}×${best.dy}×${best.dz})`;
       document.getElementById('resUtil').textContent = `${util}%`;
       document.getElementById('resCbm').textContent = `${cbm} m³`;
+      document.getElementById('resActWt').innerHTML = `${actWt.toFixed(2)} ${wtU} ${actWt>=volWt?'<span class="badge badge-warn">Chargeable</span>':''}`;
+      document.getElementById('resVolWt').innerHTML = `${volWt.toFixed(2)} ${wtU} ${volWt>actWt?'<span class="badge badge-warn">Chargeable</span>':''}`;
 
-      const actBadge = actWt >= volWt ? `<span class="badge badge-warn">Chargeable</span>` : '';
-      const volBadge = volWt > actWt ? `<span class="badge badge-warn">Chargeable</span>` : '';
-
-      document.getElementById('resActWt').innerHTML = `${actWt.toFixed(2)} ${wtUnit} ${actBadge}`;
-      document.getElementById('resVolWt').innerHTML = `${volWt.toFixed(2)} ${wtUnit} ${volBadge}`;
-
-      drawSVG(cL, cW, best);
-    }
-
-    function drawSVG(cL, cW, best) {
-      const svg = document.getElementById('packSvg');
-      const pad = 16;
-      const maxW = 360 - pad * 2;
-      const maxH = 220 - pad * 2;
-      const scale = Math.min(maxW / cL, maxH / cW);
-
-      const drawW = cL * scale;
-      const drawH = cW * scale;
-      const offsetX = (360 - drawW) / 2;
-      const offsetY = (220 - drawH) / 2;
-
-      let html = `<rect x="${offsetX}" y="${offsetY}" width="${drawW}" height="${drawH}" fill="#f1f5f9" stroke="#334155" stroke-width="2" rx="3" />`;
-
-      const bw = best.dx * scale;
-      const bh = best.dy * scale;
-
-      for (let i = 0; i < best.nx; i++) {
-        for (let j = 0; j < best.ny; j++) {
-          const x = offsetX + i * bw;
-          const y = offsetY + j * bh;
-          html += `<rect x="${x + 1}" y="${y + 1}" width="${Math.max(bw - 2, 1)}" height="${Math.max(bh - 2, 1)}" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1" rx="2" />`;
-        }
+      const svg = document.getElementById('packSvg'), pad = 16;
+      const scale = Math.min((360-pad*2)/cL, (220-pad*2)/cW);
+      const drawW = cL*scale, drawH = cW*scale, ox = (360-drawW)/2, oy = (220-drawH)/2;
+      let html = `<rect x="${ox}" y="${oy}" width="${drawW}" height="${drawH}" fill="#f1f5f9" stroke="#334155" stroke-width="2" rx="3"/>`;
+      const bw = best.dx*scale, bh = best.dy*scale;
+      for (let i=0;i<best.nx;i++) for (let j=0;j<best.ny;j++) {
+        html += `<rect x="${ox+i*bw+1}" y="${oy+j*bh+1}" width="${Math.max(bw-2,1)}" height="${Math.max(bh-2,1)}" fill="#3b82f6" fill-opacity="0.82" stroke="#1d4ed8" stroke-width="1" rx="2"/>`;
       }
       svg.innerHTML = html;
-      document.getElementById('svgCaption').textContent =
-        `Top-Down Layer View (${best.nx * best.ny} boxes/layer × ${best.nz} layers)`;
+      document.getElementById('svgCaption').textContent = `Top-Down Layer View (${best.nx*best.ny} boxes/layer × ${best.nz} layers)`;
     }
-
     calc();
   </script>
 </body>

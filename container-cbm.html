@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20ft & 40ft Container CBM & Pallet Calculator | BoxFitCalc</title>
+  <meta name="description" content="Estimate how many master cartons fit in a 20ft, 40ft, or 40ft HQ shipping container and calculate total CBM and pallet capacity.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="brand">BoxFitCalc</a>
+      <div class="nav-links">
+        <a href="/">Carton Packing</a>
+        <a href="fba-profit.html">FBA Profit & ACOS</a>
+        <a href="container-cbm.html" class="active">Container & Pallet</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Container Load & Pallet CBM Calculator</h1>
+      <p>Instantly calculate total shipment CBM and estimate maximum cartons per 20ft, 40ft GP, 40ft HQ container, and standard US/Euro pallets.</p>
+    </header>
+
+    <div class="ad-slot">AdSense Responsive Banner Slot</div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title">
+          <span>Carton & Shipment Info</span>
+          <div class="unit-toggle">
+            <button class="unit-btn active" id="btnM" onclick="setU('m')">cm / kg</button>
+            <button class="unit-btn" id="btnI" onclick="setU('i')">in / lb</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Master Carton Dimensions (L × W × H)</label>
+          <div class="dim-row">
+            <div class="field"><input type="number" id="L" value="60" min="1" oninput="calc()"><span class="ul">cm</span></div>
+            <div class="field"><input type="number" id="W" value="40" min="1" oninput="calc()"><span class="ul">cm</span></div>
+            <div class="field"><input type="number" id="H" value="40" min="1" oninput="calc()"><span class="ul">cm</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col" style="margin-bottom:0;">
+          <div>
+            <label class="input-label">Carton Gross Weight</label>
+            <div class="field"><input type="number" id="wt" value="15" min="0" step="0.1" oninput="calc()"><span class="uw">kg</span></div>
+          </div>
+          <div>
+            <label class="input-label">Total Cartons to Ship</label>
+            <div class="field"><input type="number" id="qty" value="100" min="1" oninput="calc()"><span>ctns</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-metric">
+          <div class="label">TOTAL SHIPMENT VOLUME</div>
+          <div class="value" id="totCbm">0.00 m³</div>
+          <div class="sub" id="totWt">Total Gross Weight: 0 kg</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Est. 20ft GP (28 CBM usable)</div><div class="s-val" id="c20">0 ctns</div></div>
+          <div class="stat-box"><div class="s-label">Est. 40ft GP (58 CBM usable)</div><div class="s-val" id="c40">0 ctns</div></div>
+          <div class="stat-box"><div class="s-label">Est. 40ft HQ (68 CBM usable)</div><div class="s-val" id="c40hq">0 ctns</div></div>
+          <div class="stat-box"><div class="s-label">US Pallet (48×40×60 in)</div><div class="s-val" id="cPal">0 ctns</div></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="faq">
+      <h2>Shipping Container Usable Capacity Guide</h2>
+      <div class="faq-item">
+        <h3>Why is usable CBM lower than total internal volume?</h3>
+        <p>While a 20ft container has ~33.2 CBM total volume, dead space between cartons and loading clearance typically limit practical floor-loaded capacity to ~28 CBM (and ~58 CBM for 40ft GP, ~68 CBM for 40ft HQ).</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 BoxFitCalc.com · Free E-Commerce & Logistics Calculators</p>
+    <div style="margin-top:8px;">
+      <a href="/">Carton Packing</a>
+      <a href="fba-profit.html">FBA Profit</a>
+      <a href="container-cbm.html">Container CBM</a>
+      <a href="privacy.html">Privacy Policy & About</a>
+    </div>
+  </footer>
+
+  <script>
+    let u = 'm';
+    function setU(nu) {
+      if (u === nu) return;
+      u = nu;
+      document.getElementById('btnM').classList.toggle('active', u === 'm');
+      document.getElementById('btnI').classList.toggle('active', u === 'i');
+      document.querySelectorAll('.ul').forEach(e => e.textContent = u === 'm' ? 'cm' : 'in');
+      document.querySelectorAll('.uw').forEach(e => e.textContent = u === 'm' ? 'kg' : 'lb');
+      calc();
+    }
+    function calc() {
+      const L = +document.getElementById('L').value || 0, W = +document.getElementById('W').value || 0, H = +document.getElementById('H').value || 0;
+      const wt = +document.getElementById('wt').value || 0, qty = +document.getElementById('qty').value || 0;
+      if (L<=0||W<=0||H<=0) return;
+
+      const cbmOne = u === 'm' ? (L*W*H)/1e6 : (L*W*H)*0.0000163871;
+      const totCbm = cbmOne * qty;
+      const totWt = wt * qty;
+
+      // 考虑载重限制 (20ft ~21700kg, 40ft ~26500kg)
+      const wtKg = u === 'm' ? wt : wt * 0.453592;
+      const max20 = Math.min(Math.floor(28 / cbmOne), wtKg > 0 ? Math.floor(21700 / wtKg) : 999999);
+      const max40 = Math.min(Math.floor(58 / cbmOne), wtKg > 0 ? Math.floor(26500 / wtKg) : 999999);
+      const max40hq = Math.min(Math.floor(68 / cbmOne), wtKg > 0 ? Math.floor(26500 / wtKg) : 999999);
+
+      // 美标托盘 121.9 x 101.6 x 152.4 cm (48x40x60 in)
+      const Lcm = u === 'm' ? L : L * 2.54, Wcm = u === 'm' ? W : W * 2.54, Hcm = u === 'm' ? H : H * 2.54;
+      const pal1 = Math.floor(121.9/Lcm) * Math.floor(101.6/Wcm) * Math.floor(152.4/Hcm);
+      const pal2 = Math.floor(121.9/Wcm) * Math.floor(101.6/Lcm) * Math.floor(152.4/Hcm);
+      const maxPal = Math.max(pal1, pal2);
+
+      document.getElementById('totCbm').textContent = `${totCbm.toFixed(2)} m³`;
+      document.getElementById('totWt').textContent = `Total Gross Weight: ${totWt.toFixed(1)} ${u==='m'?'kg':'lb'} (${cbmOne.toFixed(4)} m³/ctn)`;
+      document.getElementById('c20').textContent = `${max20} ctns`;
+      document.getElementById('c40').textContent = `${max40} ctns`;
+      document.getElementById('c40hq').textContent = `${max40hq} ctns`;
+      document.getElementById('cPal').textContent = `${maxPal} ctns`;
+    }
+    calc();
+  </script>
+</body>
+</html>

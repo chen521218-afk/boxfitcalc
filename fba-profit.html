@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FBA Landed Cost, Profit & ACOS Calculator | BoxFitCalc</title>
+  <meta name="description" content="Calculate e-commerce landed cost, net profit, ROI, break-even ACOS, and recommended selling price for target profit margins.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="brand">BoxFitCalc</a>
+      <div class="nav-links">
+        <a href="/">Carton Packing</a>
+        <a href="fba-profit.html" class="active">FBA Profit & ACOS</a>
+        <a href="container-cbm.html">Container & Pallet</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Landed Cost, Profit & Break-Even ACOS Calculator</h1>
+      <p>Factor in manufacturing, freight, customs duty, referral fees, fulfillment, and PPC ads to find your true net margin and target price.</p>
+    </header>
+
+    <div class="ad-slot">AdSense Responsive Banner Slot</div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title"><span>Unit Economics ($)</span></div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label">Selling Price</label>
+            <div class="field"><input type="number" id="price" value="29.99" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+          <div>
+            <label class="input-label">Product Cost (EXW/FOB)</label>
+            <div class="field"><input type="number" id="cogs" value="6.50" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label">Freight Shipping / Unit</label>
+            <div class="field"><input type="number" id="ship" value="2.20" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+          <div>
+            <label class="input-label">Import Duty / Tariff</label>
+            <div class="field"><input type="number" id="duty" value="10" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label">Platform Referral Fee</label>
+            <div class="field"><input type="number" id="refFee" value="15" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+          <div>
+            <label class="input-label">Fulfillment / Pick & Pack</label>
+            <div class="field"><input type="number" id="fbaFee" value="5.40" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col" style="margin-bottom:0;">
+          <div>
+            <label class="input-label">Est. PPC Ad Spend (TACOS)</label>
+            <div class="field"><input type="number" id="adPct" value="10" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+          <div>
+            <label class="input-label">Target Net Margin</label>
+            <div class="field"><input type="number" id="targetM" value="25" min="1" max="80" step="1" oninput="calc()"><span>%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-metric">
+          <div class="label">NET PROFIT PER UNIT</div>
+          <div class="value" id="resProfit">$0.00</div>
+          <div class="sub" id="resMargin">0% Net Margin · 0% ROI</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Total Landed Cost</div><div class="s-val" id="resLanded">$0.00</div></div>
+          <div class="stat-box"><div class="s-label">Break-Even ACOS</div><div class="s-val" id="resBeAcos">0%</div></div>
+          <div class="stat-box"><div class="s-label">Total Platform & Ad Fees</div><div class="s-val" id="resFees">$0.00</div></div>
+          <div class="stat-box"><div class="s-label" id="lblTarget">Price for 25% Margin</div><div class="s-val" id="resTargetPrice">$0.00</div></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="faq">
+      <h2>Understanding Landed Cost & Break-Even ACOS</h2>
+      <div class="faq-item">
+        <h3>What is Break-Even ACOS?</h3>
+        <p>Break-even ACOS is your profit margin before advertising spend. If your PPC ACOS stays below this percentage, your ad-driven sales remain profitable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is Landed Cost calculated?</h3>
+        <p>Landed Cost = Product Manufacturing Cost + (Product Cost × Import Duty %) + International Freight per Unit.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 BoxFitCalc.com · Free E-Commerce & Logistics Calculators</p>
+    <div style="margin-top:8px;">
+      <a href="/">Carton Packing</a>
+      <a href="fba-profit.html">FBA Profit</a>
+      <a href="container-cbm.html">Container CBM</a>
+      <a href="privacy.html">Privacy Policy & About</a>
+    </div>
+  </footer>
+
+  <script>
+    function calc() {
+      const price = +document.getElementById('price').value || 0;
+      const cogs = +document.getElementById('cogs').value || 0;
+      const ship = +document.getElementById('ship').value || 0;
+      const dutyPct = (+document.getElementById('duty').value || 0) / 100;
+      const refPct = (+document.getElementById('refFee').value || 0) / 100;
+      const fbaFee = +document.getElementById('fbaFee').value || 0;
+      const adPct = (+document.getElementById('adPct').value || 0) / 100;
+      const targetM = (+document.getElementById('targetM').value || 25) / 100;
+
+      const landed = cogs * (1 + dutyPct) + ship;
+      const refAmt = price * refPct;
+      const adAmt = price * adPct;
+      const totalFees = refAmt + fbaFee + adAmt;
+      const profit = price - landed - totalFees;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      const roi = landed > 0 ? (profit / landed) * 100 : 0;
+      const profitBeforeAds = price - landed - refAmt - fbaFee;
+      const beAcos = price > 0 ? (profitBeforeAds / price) * 100 : 0;
+
+      // 反推目标利润率售价: P = (landed + fbaFee) / (1 - refPct - adPct - targetM)
+      const denom = 1 - refPct - adPct - targetM;
+      const targetPrice = denom > 0 ? (landed + fbaFee) / denom : 0;
+
+      document.getElementById('resProfit').textContent = `$${profit.toFixed(2)}`;
+      document.getElementById('resMargin').textContent = `${margin.toFixed(1)}% Net Margin · ${roi.toFixed(0)}% ROI`;
+      document.getElementById('resLanded').textContent = `$${landed.toFixed(2)}`;
+      document.getElementById('resBeAcos').textContent = `${beAcos.toFixed(1)}%`;
+      document.getElementById('resFees').textContent = `$${totalFees.toFixed(2)}`;
+      document.getElementById('lblTarget').textContent = `Price for ${(targetM*100).toFixed(0)}% Margin`;
+      document.getElementById('resTargetPrice').textContent = denom > 0 ? `$${targetPrice.toFixed(2)}` : 'N/A';
+    }
+    calc();
+  </script>
+</body>
+</html>
