@@ -8,6 +8,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://boxfitcalc.com/fba-profit">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BoxFitCalc">
   <meta property="og:title" content="Amazon FBA Profit, Landed Cost &amp; Break-Even ACOS Calculator | BoxFitCalc">
@@ -80,9 +81,11 @@
       <div class="nav-links">
         <a href="/">Carton Packing</a>
         <a href="/fba-profit" class="active">FBA Profit</a>
-        <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+        <a href="/fba-size-tier">FBA Size Tier</a>
+        <a href="/landed-cost">Landed Cost</a>
+        <a href="/break-even-acos">ACOS &amp; CPC</a>
         <a href="/container-cbm">Container CBM</a>
-        <a href="/volumetric-weight">Volumetric Weight</a>
+        <a href="/volumetric-weight">Volumetric Wt</a>
       </div>
     </div>
   </nav>
@@ -125,7 +128,7 @@
 
         <div class="input-group two-col">
           <div>
-            <label class="input-label" for="ship">Freight Shipping / Unit</label>
+            <label class="input-label" for="ship">Freight Shipping / Unit <a href="/landed-cost" style="font-weight:600; color:var(--primary); font-size:0.76rem; text-decoration:none; margin-left:4px;">Calculate &rarr;</a></label>
             <div class="field"><input type="number" id="ship" value="2.20" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
           <div>
@@ -140,7 +143,7 @@
             <div class="field"><input type="number" id="refFee" value="15" min="0" step="0.5" oninput="syncCustomCat();calc()"><span>%</span></div>
           </div>
           <div>
-            <label class="input-label" for="fbaFee">FBA Fulfillment Fee</label>
+            <label class="input-label" for="fbaFee">FBA Fulfillment Fee <a href="/fba-size-tier" style="font-weight:600; color:var(--primary); font-size:0.76rem; text-decoration:none; margin-left:4px;">Estimate &rarr;</a></label>
             <div class="field"><input type="number" id="fbaFee" value="5.40" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
         </div>
@@ -200,6 +203,7 @@
 
         <div class="action-bar">
           <button type="button" class="btn-action primary" onclick="copyShareLink()">Copy Share Link</button>
+          <a class="btn-action" id="sendToAcosBtn" href="/break-even-acos" style="text-decoration:none;">Calc Max CPC &rarr;</a>
           <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
           <button type="button" class="btn-action" onclick="exportCsv()">Export CSV</button>
           <button type="button" class="btn-action" onclick="window.print()">Print / PDF</button>
@@ -298,17 +302,17 @@
     </section>
 
     <section class="related-tools" aria-label="Related Calculators">
+      <a href="/fba-size-tier" class="tool-link-card">
+        <div class="t-title">Estimate Fulfillment Fee: 2026 FBA Size Tier Calculator &rarr;</div>
+        <div class="t-desc">Check Small Standard vs. Large Standard vs. Small Bulky, DIM weight (/139), and packaging trim savings.</div>
+      </a>
+      <a href="/landed-cost" class="tool-link-card">
+        <div class="t-title">Calculate Freight / Unit: Import Landed Cost Calculator &rarr;</div>
+        <div class="t-desc">Convert EXW quotes, master cartons, Air $/kg, or Sea LCL $/CBM into exact freight per unit and PO budget.</div>
+      </a>
       <a href="/break-even-acos" class="tool-link-card">
         <div class="t-title">Set PPC Bids: Break-Even ACOS &amp; Max CPC Calculator &rarr;</div>
         <div class="t-desc">Convert your break-even ACOS and listing conversion rate into exact maximum CPC bids and Target ROAS.</div>
-      </a>
-      <a href="/" class="tool-link-card">
-        <div class="t-title">Lower Freight / Unit: Master Carton Packing Calculator &rarr;</div>
-        <div class="t-desc">Optimize 3D box orientation and cut volumetric weight to reduce the freight cost per unit in your P&amp;L.</div>
-      </a>
-      <a href="/container-cbm" class="tool-link-card">
-        <div class="t-title">Plan Ocean Freight: Container &amp; Pallet CBM Calculator &rarr;</div>
-        <div class="t-desc">Estimate total shipment CBM and container utilization for 20ft, 40ft GP, and 40ft HQ ocean shipments.</div>
       </a>
     </section>
 
@@ -338,10 +342,12 @@
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
       <a href="/fba-profit">FBA Profit</a>
-      <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+      <a href="/fba-size-tier">FBA Size Tier</a>
+      <a href="/landed-cost">Landed Cost</a>
+      <a href="/break-even-acos">ACOS &amp; CPC</a>
       <a href="/container-cbm">Container CBM</a>
-      <a href="/volumetric-weight">Volumetric Weight</a>
-      <a href="/privacy">Privacy &amp; Disclosure</a>
+      <a href="/volumetric-weight">Volumetric Wt</a>
+      <a href="/privacy">Privacy &amp; Sponsor</a>
     </div>
   </footer>
 
@@ -482,6 +488,9 @@
         rows += `<tr${cls}><td>${label}</td><td>$${sp.toFixed(2)}</td><td>${pStr}</td><td>${sm.margin.toFixed(1)}%</td><td>${sm.roi.toFixed(0)}%</td><td>${sm.beAcos.toFixed(1)}%</td><td>${moStr}</td></tr>`;
       });
       document.getElementById('sensitivityBody').innerHTML = rows;
+      const otherDrag = miscFee + m.refundAmt;
+      document.getElementById('sendToAcosBtn').href =
+        `/break-even-acos?price=${price.toFixed(2)}&landed=${m.landed.toFixed(2)}&refFee=${(refPct * 100).toFixed(1)}&fbaFee=${fbaFee.toFixed(2)}&otherFee=${otherDrag.toFixed(2)}`;
     }
 
     function showToast(msg) {

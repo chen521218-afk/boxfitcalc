@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Import Landed Cost &amp; Per-Unit Freight Calculator (Air, LCL, FCL) | BoxFitCalc</title>
+  <meta name="description" content="Free e-commerce import landed cost and per-unit shipping calculator. Convert EXW factory price, carton CBM, air express/DDP air $/kg, ocean LCL $/CBM, FCL container quotes, and customs tariffs into exact landed cost per unit.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boxfitcalc.com/landed-cost">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoxFitCalc">
+  <meta property="og:title" content="Import Landed Cost &amp; Per-Unit Freight Calculator | BoxFitCalc">
+  <meta property="og:description" content="Calculate exact landed cost per unit, freight per unit (Air /5000, DDP Air /6000, Sea LCL, Sea FCL), duties, and total initial PO budget for Amazon FBA imports.">
+  <meta property="og:url" content="https://boxfitcalc.com/landed-cost">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Import Landed Cost & Per-Unit Freight Calculator",
+        "url": "https://boxfitcalc.com/landed-cost",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free landed cost calculator converting factory EXW price, master carton volume/weight, Air Express, DDP Air, Ocean LCL, Ocean FCL rates, and import duties into exact per-unit landed cost and total PO budget."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is included in Total Landed Cost per unit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Total Landed Cost per unit includes factory product cost (EXW or FOB), international shipping freight per unit (based on chargeable weight for air or CBM for ocean), customs import duty/tariff, and per-order overhead such as quality inspection, prep, or customs brokerage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I calculate freight per unit from a $/CBM ocean LCL quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply one master carton's CBM by the number of cartons to get total shipment CBM, multiply by your forwarder's $/CBM rate, and divide by total product units."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I calculate freight per unit from a $/kg air freight quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Take the higher of each carton's actual gross weight or volumetric weight (L x W x H in cm divided by 5000 for courier express or 6000 for air cargo), multiply by total cartons and the $/kg rate, then divide by total units."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span>BoxFitCalc</a>
+      <div class="nav-links">
+        <a href="/">Carton Packing</a>
+        <a href="/fba-profit">FBA Profit</a>
+        <a href="/fba-size-tier">FBA Size Tier</a>
+        <a href="/landed-cost" class="active">Landed Cost</a>
+        <a href="/break-even-acos">ACOS &amp; CPC</a>
+        <a href="/container-cbm">Container CBM</a>
+        <a href="/volumetric-weight">Volumetric Wt</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Import Landed Cost &amp; Per-Unit Freight Calculator</h1>
+      <p>Convert factory unit quotes, master carton specs, air/sea freight rates, import tariffs, and QC/prep overhead into exact landed cost per unit and total purchase order capital.</p>
+    </header>
+
+    <div id="sponsorMount"></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title"><span>PO, Carton &amp; Freight Quote</span></div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="qty">Order Quantity (Units)</label>
+            <div class="field"><input type="number" id="qty" value="1000" min="1" step="50" oninput="calc()"><span>units</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="exw">Factory Unit Cost (EXW/FOB)</label>
+            <div class="field"><input type="number" id="exw" value="6.50" min="0" step="0.05" oninput="calc()"><span>$</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="pcsPerCtn">Units per Master Carton</label>
+            <div class="field"><input type="number" id="pcsPerCtn" value="40" min="1" step="1" oninput="calc()"><span>pcs</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="ctnWt">Master Carton Gross Weight</label>
+            <div class="field"><input type="number" id="ctnWt" value="15.0" min="0.1" step="0.5" oninput="calc()"><span>kg</span></div>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Master Carton Outer Dimensions (L &times; W &times; H cm)</label>
+          <div class="dim-row">
+            <div class="field"><input type="number" id="cL" value="60" min="1" aria-label="Carton Length" oninput="calc()"><span>cm</span></div>
+            <div class="field"><input type="number" id="cW" value="40" min="1" aria-label="Carton Width" oninput="calc()"><span>cm</span></div>
+            <div class="field"><input type="number" id="cH" value="40" min="1" aria-label="Carton Height" oninput="calc()"><span>cm</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="mode">Shipping Quote Method</label>
+            <select id="mode" onchange="onModeChange()">
+              <option value="sea_lcl">Sea Freight LCL ($ / CBM)</option>
+              <option value="air_6000">DDP Air Freight ($ / kg, /6000)</option>
+              <option value="air_5000">Express Courier ($ / kg, /5000)</option>
+              <option value="sea_fcl">Flat Container / Total Freight ($)</option>
+            </select>
+          </div>
+          <div>
+            <label class="input-label" for="rate" id="rateLbl">Sea LCL Rate ($ / CBM)</label>
+            <div class="field"><input type="number" id="rate" value="280" min="0" step="5" oninput="calc()"><span id="rateUnit">$/CBM</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col" style="margin-bottom:0;">
+          <div>
+            <label class="input-label" for="duty">Import Duty / Tariff</label>
+            <div class="field"><input type="number" id="duty" value="10" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="otherTotal">Inspection / Prep / Broker (Total)</label>
+            <div class="field"><input type="number" id="otherTotal" value="350" min="0" step="25" oninput="calc()"><span>$</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-metric is-good">
+          <div class="label">TOTAL LANDED COST PER UNIT</div>
+          <div class="value" id="resLanded">$0.00</div>
+          <div class="sub" id="resSub">Freight/Unit: $0.00 &middot; Duty/Unit: $0.00 &middot; Overhead: $0.00</div>
+        </div>
+
+        <div class="alert-banner ok" id="shipSummary">Calculating shipment cartons, CBM, and chargeable weight...</div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Total PO Cash Needed</div><div class="s-val" id="resTotalPo">$0</div></div>
+          <div class="stat-box"><div class="s-label">Total Freight Bill</div><div class="s-val" id="resTotalFreight">$0</div></div>
+          <div class="stat-box"><div class="s-label">Total Cartons &amp; CBM</div><div class="s-val" id="resCtnCbm">0 ctns / 0 m&sup3;</div></div>
+          <div class="stat-box"><div class="s-label">Total Customs &amp; Overhead</div><div class="s-val" id="resDutyOther">$0</div></div>
+        </div>
+
+        <div class="action-bar">
+          <a class="btn-action primary" id="sendToProfitBtn" href="/fba-profit" style="text-decoration:none;">Open in FBA Profit Calculator &rarr;</a>
+          <button type="button" class="btn-action" onclick="copyShareLink()">Copy Share Link</button>
+          <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
+          <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="partner-section" id="partnerStack" data-context="logistics"></section>
+
+    <section class="guide-section">
+      <h2>Landed Cost Formula &amp; Shipping Mode Comparison</h2>
+      <div class="guide-card">
+        <h3>Exact Landed Cost Breakdown</h3>
+        <div class="formula-list">
+          <div class="formula-box">
+            <strong>Total Cartons</strong>
+            <code>Cartons = ceil(Order Quantity / Units per Carton)</code>
+          </div>
+          <div class="formula-box">
+            <strong>Freight Cost / Unit</strong>
+            <code>Freight/Unit = Total Shipment Freight / Order Quantity</code>
+          </div>
+          <div class="formula-box">
+            <strong>Duty &amp; Tariff / Unit</strong>
+            <code>Duty/Unit = Factory Unit Cost &times; Import Duty %</code>
+          </div>
+          <div class="formula-box">
+            <strong>Total Landed Cost / Unit</strong>
+            <code>Landed = EXW + Duty/Unit + Freight/Unit + (Overhead / Qty)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-tools" aria-label="Related Calculators">
+      <a href="/fba-profit" class="tool-link-card">
+        <div class="t-title">Next Step: Amazon FBA Profit &amp; ACOS Calculator &rarr;</div>
+        <div class="t-desc">Model retail price, Amazon fees, PPC TACOS, net margin, ROI, and 5-point price sensitivity.</div>
+      </a>
+      <a href="/fba-size-tier" class="tool-link-card">
+        <div class="t-title">Estimate Fulfillment Fee: Amazon FBA Size Tier Estimator &rarr;</div>
+        <div class="t-desc">Verify whether your packaged unit qualifies for Small Standard, Large Standard, or Small Bulky.</div>
+      </a>
+      <a href="/container-cbm" class="tool-link-card">
+        <div class="t-title">Check Container Fit: 20ft &amp; 40ft Container CBM Calculator &rarr;</div>
+        <div class="t-desc">See when your shipment hits the 13&ndash;15 CBM sweet spot to switch from LCL to a full 20ft container.</div>
+      </a>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>Should I use DDP Sea LCL or Air Freight for my first Amazon FBA launch?</h3>
+        <p>Many sellers split their launch order: send 20%&ndash;30% via DDP Air Freight (7&ndash;12 days) to go live and start Vine/PPC quickly, and ship the remaining 70%&ndash;80% via Sea LCL/Fast Boat (20&ndash;35 days) to keep average landed cost low.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why should I include inspection and prep costs in landed cost?</h3>
+        <p>A $250&ndash;$350 pre-shipment factory inspection plus FNSKU labeling or customs entry fees adds $0.35&ndash;$0.70 per unit on a 500-unit launch order. Including them upfront gives you an honest ROI figure.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BoxFitCalc.com &middot; Free E-Commerce &amp; Logistics Calculators</p>
+    <div style="margin-top:8px;">
+      <a href="/">Carton Packing</a>
+      <a href="/fba-profit">FBA Profit</a>
+      <a href="/fba-size-tier">FBA Size Tier</a>
+      <a href="/landed-cost">Landed Cost</a>
+      <a href="/break-even-acos">ACOS &amp; CPC</a>
+      <a href="/container-cbm">Container CBM</a>
+      <a href="/volumetric-weight">Volumetric Wt</a>
+      <a href="/privacy">Privacy &amp; Sponsor</a>
+    </div>
+  </footer>
+
+  <script src="/monetize-config.js"></script>
+  <script>
+    const LC_IDS = ['qty', 'exw', 'pcsPerCtn', 'ctnWt', 'cL', 'cW', 'cH', 'mode', 'rate', 'duty', 'otherTotal'];
+    let lastLc = {};
+
+    function onModeChange(keepRate) {
+      const mode = document.getElementById('mode').value;
+      const lbl = document.getElementById('rateLbl');
+      const unitEl = document.getElementById('rateUnit');
+      const rateEl = document.getElementById('rate');
+      if (mode === 'sea_lcl') {
+        lbl.textContent = 'Sea LCL Rate ($ / CBM)';
+        unitEl.textContent = '$/CBM';
+        if (!keepRate) rateEl.value = 280;
+      } else if (mode === 'air_6000') {
+        lbl.textContent = 'DDP Air Rate ($ / kg)';
+        unitEl.textContent = '$/kg';
+        if (!keepRate) rateEl.value = 6.5;
+      } else if (mode === 'air_5000') {
+        lbl.textContent = 'Express Courier Rate ($ / kg)';
+        unitEl.textContent = '$/kg';
+        if (!keepRate) rateEl.value = 8.5;
+      } else {
+        lbl.textContent = 'Flat Total Freight Quote ($)';
+        unitEl.textContent = '$ total';
+        if (!keepRate) rateEl.value = 2800;
+      }
+      calc();
+    }
+
+    function loadParams() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.has('mode')) {
+        document.getElementById('mode').value = p.get('mode');
+        onModeChange(true);
+      }
+      LC_IDS.forEach(id => {
+        if (id !== 'mode' && p.has(id)) {
+          const v = parseFloat(p.get(id));
+          if (!isNaN(v) && v >= 0) document.getElementById(id).value = v;
+        }
+      });
+    }
+
+    function calc() {
+      const qty = Math.max(1, +document.getElementById('qty').value || 1);
+      const exw = +document.getElementById('exw').value || 0;
+      const pcsPerCtn = Math.max(1, +document.getElementById('pcsPerCtn').value || 1);
+      const ctnWt = +document.getElementById('ctnWt').value || 0;
+      const cL = +document.getElementById('cL').value || 0;
+      const cW = +document.getElementById('cW').value || 0;
+      const cH = +document.getElementById('cH').value || 0;
+      const mode = document.getElementById('mode').value;
+      const rate = +document.getElementById('rate').value || 0;
+      const dutyPct = (+document.getElementById('duty').value || 0) / 100;
+      const otherTotal = +document.getElementById('otherTotal').value || 0;
+
+      const cartons = Math.ceil(qty / pcsPerCtn);
+      const cbmOne = (cL * cW * cH) / 1e6;
+      const totalCbm = cartons * cbmOne;
+      const totalActWt = cartons * ctnWt;
+
+      let totalFreight = 0;
+      let shipNote = '';
+      if (mode === 'sea_lcl') {
+        const billCbm = Math.max(1, totalCbm);
+        totalFreight = billCbm * rate;
+        shipNote = `Sea LCL Basis: ${totalCbm.toFixed(2)} CBM (billed ${billCbm.toFixed(2)} CBM min 1 CBM) × $${rate}/CBM = $${totalFreight.toFixed(0)}.`;
+      } else if (mode === 'air_6000' || mode === 'air_5000') {
+        const div = mode === 'air_6000' ? 6000 : 5000;
+        const volOne = (cL * cW * cH) / div;
+        const chgOne = Math.max(ctnWt, volOne);
+        const totalChg = cartons * chgOne;
+        totalFreight = totalChg * rate;
+        shipNote = `Air Chargeable Basis (/${div}): ${chgOne.toFixed(1)} kg/ctn (${volOne > ctnWt ? 'Volumetric' : 'Actual'}) × ${cartons} ctns = ${totalChg.toFixed(0)} kg × $${rate}/kg.`;
+      } else {
+        totalFreight = rate;
+        shipNote = `Flat Freight Quote: $${rate.toLocaleString()} across ${cartons} cartons (${totalCbm.toFixed(2)} CBM, ${totalActWt.toFixed(0)} kg).`;
+      }
+
+      const productTotal = qty * exw;
+      const dutyTotal = productTotal * dutyPct;
+      const grandTotal = productTotal + totalFreight + dutyTotal + otherTotal;
+
+      const freightPerUnit = totalFreight / qty;
+      const dutyPerUnit = dutyTotal / qty;
+      const otherPerUnit = otherTotal / qty;
+      const landedPerUnit = exw + dutyPerUnit + freightPerUnit + otherPerUnit;
+
+      document.getElementById('resLanded').textContent = `$${landedPerUnit.toFixed(2)}`;
+      document.getElementById('resSub').textContent = `Freight/Unit: $${freightPerUnit.toFixed(2)} · Duty/Unit: $${dutyPerUnit.toFixed(2)} · Overhead: $${otherPerUnit.toFixed(2)}`;
+      document.getElementById('shipSummary').textContent = shipNote;
+      document.getElementById('resTotalPo').textContent = '$' + Math.round(grandTotal).toLocaleString();
+      document.getElementById('resTotalFreight').textContent = '$' + Math.round(totalFreight).toLocaleString();
+      document.getElementById('resCtnCbm').textContent = `${cartons} ctns / ${totalCbm.toFixed(2)} m³`;
+      document.getElementById('resDutyOther').textContent = '$' + Math.round(dutyTotal + otherTotal).toLocaleString();
+
+      const shipPlusMisc = freightPerUnit + otherPerUnit;
+      document.getElementById('sendToProfitBtn').href =
+        `/fba-profit?cogs=${exw.toFixed(2)}&ship=${shipPlusMisc.toFixed(2)}&duty=${(dutyPct * 100).toFixed(1)}`;
+
+      lastLc = { qty, exw, cartons, totalCbm, totalFreight, dutyTotal, otherTotal, grandTotal, freightPerUnit, landedPerUnit, dutyPct };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2800);
+    }
+
+    function copyShareLink() {
+      const p = new URLSearchParams();
+      LC_IDS.forEach(id => p.set(id, document.getElementById(id).value));
+      navigator.clipboard.writeText(`${window.location.origin}/landed-cost?${p.toString()}`).then(() => showToast('Share link copied!'));
+    }
+
+    function copySummary() {
+      const s = lastLc;
+      const txt = [
+        'BoxFitCalc Import Landed Cost Summary',
+        `Order: ${s.qty} units (${s.cartons} cartons, ${s.totalCbm.toFixed(2)} CBM) | EXW: $${s.exw.toFixed(2)}`,
+        `Freight/Unit: $${s.freightPerUnit.toFixed(2)} (Total $${Math.round(s.totalFreight).toLocaleString()}) | Duty (${(s.dutyPct*100).toFixed(1)}%): $${Math.round(s.dutyTotal).toLocaleString()}`,
+        `Total Landed Cost/Unit: $${s.landedPerUnit.toFixed(2)} | Total PO Cash: $${Math.round(s.grandTotal).toLocaleString()}`,
+        'Calculated at https://boxfitcalc.com/landed-cost'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!'));
+    }
+
+    loadParams();
+    calc();
+  </script>
+</body>
+</html>

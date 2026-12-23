@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon FBA Size Tier, Dimensional Weight &amp; Fee Estimator (2026) | BoxFitCalc</title>
+  <meta name="description" content="Free 2026 Amazon US FBA product size tier and fulfillment fee estimator. Check Small Standard, Large Standard, Small Bulky, Large Bulky, dimensional weight (/139), and packaging trim savings.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boxfitcalc.com/fba-size-tier">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoxFitCalc">
+  <meta property="og:title" content="Amazon FBA Size Tier &amp; Fulfillment Fee Estimator (2026) | BoxFitCalc">
+  <meta property="og:description" content="Find your exact Amazon US FBA size tier, dimensional weight, estimated fulfillment fee, and how trimming packaging by 0.5–1 inch can drop you into a cheaper tier.">
+  <meta property="og:url" content="https://boxfitcalc.com/fba-size-tier">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Amazon US FBA Size Tier & Fulfillment Fee Estimator",
+        "url": "https://boxfitcalc.com/fba-size-tier",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free 2026 Amazon US FBA product size tier calculator covering Small Standard, Large Standard, Small Bulky, Large Bulky, Extra-Large, dimensional weight (/139), and tier downgrade alerts."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the dimensions for Amazon FBA Small Standard vs Large Standard?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Small Standard-Size items must weigh 16 oz (1 lb) or less and measure no more than 15 x 12 x 0.75 inches when packaged. Large Standard-Size covers packaged items up to 20 lb and up to 18 x 14 x 8 inches."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Amazon FBA calculate dimensional weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Amazon US FBA calculates dimensional weight in pounds as (Length x Width x Height in inches) divided by 139. For Large Standard, Small Bulky, Large Bulky, and most Extra-Large tiers, Amazon bills on the greater of actual unit weight or dimensional weight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can small packaging adjustments lower my Amazon FBA fee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If one packaged side exceeds a tier threshold by even 0.2 to 1 inch—such as 8.3 inches shortest side pushing a product from Large Standard into Small Bulky—trimming the retail box or switching to a polybag can save $1.50 to $4.00+ per unit in FBA fees."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span>BoxFitCalc</a>
+      <div class="nav-links">
+        <a href="/">Carton Packing</a>
+        <a href="/fba-profit">FBA Profit</a>
+        <a href="/fba-size-tier" class="active">FBA Size Tier</a>
+        <a href="/landed-cost">Landed Cost</a>
+        <a href="/break-even-acos">ACOS &amp; CPC</a>
+        <a href="/container-cbm">Container CBM</a>
+        <a href="/volumetric-weight">Volumetric Wt</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Amazon US FBA Size Tier &amp; Fee Estimator (2026)</h1>
+      <p>Enter your packaged unit dimensions and weight to identify your exact Amazon FBA size tier, dimensional weight (/139), estimated fulfillment fee, and packaging trim savings opportunities.</p>
+    </header>
+
+    <div id="sponsorMount"></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title">
+          <span>Packaged Product Specs</span>
+          <div class="unit-toggle">
+            <button type="button" class="unit-btn active" id="btnImp" onclick="setU('imp')">in / lb</button>
+            <button type="button" class="unit-btn" id="btnMet" onclick="setU('met')">cm / kg</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Packaged Product Dimensions (L &times; W &times; H)</label>
+          <div class="dim-row">
+            <div class="field"><input type="number" id="L" value="11.5" min="0.1" step="0.1" aria-label="Length" oninput="calc()"><span class="ul">in</span></div>
+            <div class="field"><input type="number" id="W" value="8.2" min="0.1" step="0.1" aria-label="Width" oninput="calc()"><span class="ul">in</span></div>
+            <div class="field"><input type="number" id="H" value="3.5" min="0.1" step="0.1" aria-label="Height" oninput="calc()"><span class="ul">in</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="wt">Packaged Unit Weight</label>
+            <div class="field"><input type="number" id="wt" value="1.4" min="0.01" step="0.05" oninput="calc()"><span class="uw">lb</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="priceBand">Retail Price Band</label>
+            <select id="priceBand" onchange="calc()">
+              <option value="mid">$10 &ndash; $50 (Standard FBA)</option>
+              <option value="low">Under $10 (Low-Price FBA)</option>
+              <option value="high">Over $50 (Standard FBA)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-bottom:0;">
+          <label class="input-label" for="isApparel">Product Category Type</label>
+          <select id="isApparel" onchange="calc()">
+            <option value="no">Non-Apparel (Standard)</option>
+            <option value="yes">Apparel (+$0.25&ndash;$0.45 surcharge)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-metric" id="heroBox">
+          <div class="label">AMAZON US FBA SIZE TIER</div>
+          <div class="value" id="resTier">Large Standard</div>
+          <div class="sub" id="resFeeLine">Est. Non-Peak FBA Fee: $0.00 / unit</div>
+        </div>
+
+        <div class="alert-banner ok" id="trimTip">Checking size-tier boundary savings...</div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Sorted Sides (L &times; M &times; S)</div><div class="s-val" id="resSorted">0 &times; 0 &times; 0 in</div></div>
+          <div class="stat-box"><div class="s-label">Length + Girth</div><div class="s-val" id="resGirth">0.0 in</div></div>
+          <div class="stat-box"><div class="s-label">Dimensional Weight (/139)</div><div class="s-val" id="resDimWt">0.00 lb</div></div>
+          <div class="stat-box"><div class="s-label">Billable Shipping Weight</div><div class="s-val" id="resBillWt">0.00 lb</div></div>
+        </div>
+
+        <div class="action-bar">
+          <a class="btn-action primary" id="sendToProfitBtn" href="/fba-profit" style="text-decoration:none;">Send Fee to Profit Calculator &rarr;</a>
+          <button type="button" class="btn-action" onclick="copyShareLink()">Copy Share Link</button>
+          <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
+          <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="partner-section" id="partnerStack" data-context="fba-profit"></section>
+
+    <section class="guide-section">
+      <h2>2026 Amazon US FBA Product Size Tier Thresholds</h2>
+      <div class="guide-card">
+        <h3>Official Dimension &amp; Weight Cutoffs (Packaged Unit)</h3>
+        <p>Amazon classifies a packaged SKU into the <strong>first tier below</strong> where none of its dimensions, girth, or weight exceed the maximum limit. Crossing even one limit by 0.1 inch bumps your product into the next fee bracket.</p>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Size Tier</th>
+                <th>Max Shipping Weight</th>
+                <th>Longest Side</th>
+                <th>Median Side</th>
+                <th>Shortest Side</th>
+                <th>Length + Girth</th>
+                <th>Weight Basis</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Small Standard-Size</td>
+                <td>&le; 16 oz (1 lb)</td>
+                <td>&le; 15 in</td>
+                <td>&le; 12 in</td>
+                <td>&le; 0.75 in</td>
+                <td>&mdash;</td>
+                <td>Actual Unit Wt</td>
+              </tr>
+              <tr>
+                <td>Large Standard-Size</td>
+                <td>&le; 20 lb</td>
+                <td>&le; 18 in</td>
+                <td>&le; 14 in</td>
+                <td>&le; 8 in</td>
+                <td>&mdash;</td>
+                <td>Greater of Actual / DIM</td>
+              </tr>
+              <tr>
+                <td>Small Bulky</td>
+                <td>&le; 50 lb</td>
+                <td>&le; 37 in</td>
+                <td>&le; 28 in</td>
+                <td>&le; 20 in</td>
+                <td>&le; 130 in</td>
+                <td>Greater of Actual / DIM</td>
+              </tr>
+              <tr>
+                <td>Large Bulky</td>
+                <td>&le; 50 lb</td>
+                <td>&le; 59 in</td>
+                <td>&le; 33 in</td>
+                <td>&le; 33 in</td>
+                <td>&le; 130 in</td>
+                <td>Greater of Actual / DIM</td>
+              </tr>
+              <tr>
+                <td>Extra-Large (XL)</td>
+                <td>0&ndash;50 / 50&ndash;70 / 70&ndash;150 / 150+ lb</td>
+                <td>&gt; 59 in</td>
+                <td>&gt; 33 in</td>
+                <td>&gt; 33 in</td>
+                <td>&gt; 130 in</td>
+                <td>Actual/DIM (150+ Actual)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:12px; font-size:0.84rem;"><em>Note: Fulfillment fee figures shown are planning estimates based on standard US non-peak schedules (excluding Q4 holiday peak surcharges, dangerous goods fees, and inbound placement fees). Always confirm final ASIN fees in Amazon Seller Central.</em></p>
+      </div>
+    </section>
+
+    <section class="related-tools" aria-label="Related Calculators">
+      <a href="/fba-profit" class="tool-link-card">
+        <div class="t-title">Model Full SKU Profit: Amazon FBA Profit Calculator &rarr;</div>
+        <div class="t-desc">Plug your estimated FBA fulfillment fee into complete landed cost, net margin, ROI, and price sensitivity.</div>
+      </a>
+      <a href="/landed-cost" class="tool-link-card">
+        <div class="t-title">Calculate Freight / Unit: Landed Cost Calculator &rarr;</div>
+        <div class="t-desc">Convert supplier EXW quotes, master cartons, and air/sea freight rates into exact landed cost per unit.</div>
+      </a>
+      <a href="/" class="tool-link-card">
+        <div class="t-title">Pack Master Cartons: 3D Carton Packing Calculator &rarr;</div>
+        <div class="t-desc">Maximize inner boxes per master carton while verifying Amazon US 25-inch / 50-lb master box rules.</div>
+      </a>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>What is Length + Girth?</h3>
+        <p>Length + Girth equals the Longest Side + 2 &times; (Median Side + Shortest Side). For Small Bulky and Large Bulky tiers, Length + Girth must not exceed 130 inches.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Amazon charge dimensional weight on Small Standard items?</h3>
+        <p>No. Small Standard-Size units (&le; 15 &times; 12 &times; 0.75 in and &le; 16 oz) are billed on actual unit weight. Large Standard, Small Bulky, and Large Bulky tiers use the greater of actual unit weight or dimensional weight (L &times; W &times; H / 139).</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does Low-Price FBA work for items under $10?</h3>
+        <p>Eligible US products priced under $10 automatically receive reduced Low-Price FBA fulfillment rates (roughly $0.77 lower than standard rates across eligible standard-size brackets).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BoxFitCalc.com &middot; Free E-Commerce &amp; Logistics Calculators</p>
+    <div style="margin-top:8px;">
+      <a href="/">Carton Packing</a>
+      <a href="/fba-profit">FBA Profit</a>
+      <a href="/fba-size-tier">FBA Size Tier</a>
+      <a href="/landed-cost">Landed Cost</a>
+      <a href="/break-even-acos">ACOS &amp; CPC</a>
+      <a href="/container-cbm">Container CBM</a>
+      <a href="/volumetric-weight">Volumetric Wt</a>
+      <a href="/privacy">Privacy &amp; Sponsor</a>
+    </div>
+  </footer>
+
+  <script src="/monetize-config.js"></script>
+  <script>
+    let u = 'imp';
+    let lastTier = {};
+
+    function setU(nu) {
+      if (u === nu) return;
+      const curL = +document.getElementById('L').value || 0;
+      const curW = +document.getElementById('W').value || 0;
+      const curH = +document.getElementById('H').value || 0;
+      const curWt = +document.getElementById('wt').value || 0;
+      if (nu === 'met') {
+        document.getElementById('L').value = (curL * 2.54).toFixed(1);
+        document.getElementById('W').value = (curW * 2.54).toFixed(1);
+        document.getElementById('H').value = (curH * 2.54).toFixed(1);
+        document.getElementById('wt').value = (curWt * 0.453592).toFixed(2);
+      } else {
+        document.getElementById('L').value = (curL / 2.54).toFixed(1);
+        document.getElementById('W').value = (curW / 2.54).toFixed(1);
+        document.getElementById('H').value = (curH / 2.54).toFixed(1);
+        document.getElementById('wt').value = (curWt / 0.453592).toFixed(2);
+      }
+      u = nu;
+      document.getElementById('btnImp').classList.toggle('active', u === 'imp');
+      document.getElementById('btnMet').classList.toggle('active', u === 'met');
+      document.querySelectorAll('.ul').forEach(e => e.textContent = u === 'imp' ? 'in' : 'cm');
+      document.querySelectorAll('.uw').forEach(e => e.textContent = u === 'imp' ? 'lb' : 'kg');
+      calc();
+    }
+
+    function loadParams() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('u') === 'met') {
+        u = 'met';
+        document.getElementById('btnImp').classList.remove('active');
+        document.getElementById('btnMet').classList.add('active');
+        document.querySelectorAll('.ul').forEach(e => e.textContent = 'cm');
+        document.querySelectorAll('.uw').forEach(e => e.textContent = 'kg');
+      }
+      ['L', 'W', 'H', 'wt'].forEach(id => {
+        if (p.has(id)) {
+          const v = parseFloat(p.get(id));
+          if (!isNaN(v) && v > 0) document.getElementById(id).value = v;
+        }
+      });
+      if (p.has('priceBand')) document.getElementById('priceBand').value = p.get('priceBand');
+      if (p.has('isApparel')) document.getElementById('isApparel').value = p.get('isApparel');
+    }
+
+    function estimateFee(tier, billLb, priceBand, apparel) {
+      const oz = billLb * 16;
+      let fee = 0;
+      if (tier === 'Small Standard-Size') {
+        if (oz <= 2) fee = 3.06;
+        else if (oz <= 4) fee = 3.15;
+        else if (oz <= 6) fee = 3.24;
+        else if (oz <= 8) fee = 3.33;
+        else if (oz <= 10) fee = 3.43;
+        else if (oz <= 12) fee = 3.53;
+        else if (oz <= 14) fee = 3.60;
+        else fee = 3.65;
+        if (apparel) fee += 0.25;
+      } else if (tier === 'Large Standard-Size') {
+        if (oz <= 4) fee = 3.68;
+        else if (oz <= 8) fee = 3.90;
+        else if (oz <= 12) fee = 4.15;
+        else if (oz <= 16) fee = 4.55;
+        else if (billLb <= 1.25) fee = 4.99;
+        else if (billLb <= 1.5) fee = 5.37;
+        else if (billLb <= 1.75) fee = 5.52;
+        else if (billLb <= 2) fee = 5.77;
+        else if (billLb <= 2.25) fee = 5.87;
+        else if (billLb <= 2.5) fee = 6.05;
+        else if (billLb <= 2.75) fee = 6.21;
+        else if (billLb <= 3) fee = 6.62;
+        else {
+          const extraSteps = Math.ceil((billLb - 3) * 4);
+          fee = 6.92 + extraSteps * 0.08;
+        }
+        if (apparel) fee += 0.38;
+      } else if (tier === 'Small Bulky') {
+        const overLb = Math.max(0, Math.ceil(billLb - 1));
+        fee = 8.85 + overLb * 0.38;
+      } else if (tier === 'Large Bulky') {
+        const overLb = Math.max(0, Math.ceil(billLb - 1));
+        fee = 9.61 + overLb * 0.38;
+      } else {
+        if (billLb <= 50) fee = 26.33 + Math.max(0, Math.ceil(billLb - 1)) * 0.38;
+        else if (billLb <= 70) fee = 40.12 + Math.max(0, Math.ceil(billLb - 51)) * 0.75;
+        else if (billLb <= 150) fee = 54.81 + Math.max(0, Math.ceil(billLb - 71)) * 0.75;
+        else fee = 194.95 + Math.max(0, Math.ceil(billLb - 151)) * 0.19;
+      }
+      if (priceBand === 'low' && (tier === 'Small Standard-Size' || tier === 'Large Standard-Size')) {
+        fee = Math.max(2.29, fee - 0.77);
+      } else if (priceBand === 'high' && (tier === 'Small Standard-Size' || tier === 'Large Standard-Size')) {
+        fee += 0.20;
+      }
+      return fee;
+    }
+
+    function calc() {
+      const rawL = +document.getElementById('L').value || 0;
+      const rawW = +document.getElementById('W').value || 0;
+      const rawH = +document.getElementById('H').value || 0;
+      const rawWt = +document.getElementById('wt').value || 0;
+      const priceBand = document.getElementById('priceBand').value;
+      const apparel = document.getElementById('isApparel').value === 'yes';
+      if (rawL <= 0 || rawW <= 0 || rawH <= 0 || rawWt <= 0) return;
+
+      const Lin = u === 'imp' ? rawL : rawL / 2.54;
+      const Win = u === 'imp' ? rawW : rawW / 2.54;
+      const Hin = u === 'imp' ? rawH : rawH / 2.54;
+      const wtLb = u === 'imp' ? rawWt : rawWt * 2.20462262;
+
+      const sides = [Lin, Win, Hin].sort((a, b) => b - a);
+      const longest = sides[0], median = sides[1], shortest = sides[2];
+      const girth = longest + 2 * (median + shortest);
+      const dimLb = (longest * median * shortest) / 139;
+
+      let tier = 'Extra-Large (XL)';
+      let billLb = Math.max(wtLb, dimLb);
+      if (wtLb <= 1 && longest <= 15 && median <= 12 && shortest <= 0.75) {
+        tier = 'Small Standard-Size';
+        billLb = wtLb;
+      } else if (Math.max(wtLb, dimLb) <= 20 && longest <= 18 && median <= 14 && shortest <= 8) {
+        tier = 'Large Standard-Size';
+        billLb = Math.max(wtLb, dimLb);
+      } else if (Math.max(wtLb, dimLb) <= 50 && longest <= 37 && median <= 28 && shortest <= 20 && girth <= 130) {
+        tier = 'Small Bulky';
+        billLb = Math.max(wtLb, dimLb);
+      } else if (Math.max(wtLb, dimLb) <= 50 && longest <= 59 && median <= 33 && shortest <= 33 && girth <= 130) {
+        tier = 'Large Bulky';
+        billLb = Math.max(wtLb, dimLb);
+      } else if (wtLb > 150) {
+        tier = 'Extra-Large (150+ lb)';
+        billLb = wtLb;
+      }
+
+      const fee = estimateFee(tier, billLb, priceBand, apparel);
+      const isDimBilled = tier !== 'Small Standard-Size' && tier !== 'Extra-Large (150+ lb)' && dimLb > wtLb;
+
+      document.getElementById('resTier').textContent = tier;
+      document.getElementById('resFeeLine').textContent = `Est. Non-Peak FBA Fee: $${fee.toFixed(2)} / unit`;
+      document.getElementById('resSorted').textContent = `${longest.toFixed(1)} × ${median.toFixed(1)} × ${shortest.toFixed(1)} in`;
+      document.getElementById('resGirth').textContent = `${girth.toFixed(1)} in`;
+      document.getElementById('resDimWt').textContent = `${dimLb.toFixed(2)} lb`;
+      document.getElementById('resBillWt').innerHTML = `${billLb.toFixed(2)} lb ${isDimBilled ? '<span class="badge badge-warn">DIM Weight</span>' : '<span class="badge badge-ok">Actual Wt</span>'}`;
+
+      const heroBox = document.getElementById('heroBox');
+      heroBox.className = 'hero-metric ' + (tier === 'Small Standard-Size' ? 'is-good' : (tier === 'Large Standard-Size' ? '' : 'is-warn'));
+
+      const tipEl = document.getElementById('trimTip');
+      if (tier === 'Large Standard-Size' && wtLb <= 1 && longest <= 16 && median <= 13 && shortest <= 1.25) {
+        tipEl.className = 'alert-banner warn';
+        tipEl.textContent = `Tier-Drop Opportunity: Your SKU is very close to Small Standard (<=15×12×0.75 in). Reducing shortest side from ${shortest.toFixed(2)} in to 0.75 in could save ~$0.60–$1.20/unit!`;
+      } else if (tier === 'Small Bulky' && Math.max(wtLb, dimLb) <= 20 && longest <= 20 && median <= 16 && shortest <= 9.5) {
+        tipEl.className = 'alert-banner warn';
+        tipEl.textContent = `Big Savings Alert: You are barely into Small Bulky! Trimming packaging under 18×14×8 in drops you to Large Standard and can save $2.50–$4.50+ per unit!`;
+      } else if (isDimBilled) {
+        tipEl.className = 'alert-banner warn';
+        tipEl.textContent = `Dimensional Weight Penalty: Box volume bills at ${dimLb.toFixed(2)} lb vs ${wtLb.toFixed(2)} lb actual weight. Tighter retail packaging directly reduces your FBA fee.`;
+      } else {
+        tipEl.className = 'alert-banner ok';
+        tipEl.textContent = `Clean Fit in ${tier}: Billed on actual weight (${billLb.toFixed(2)} lb) with no dimensional weight surcharge.`;
+      }
+
+      document.getElementById('sendToProfitBtn').href = `/fba-profit?fbaFee=${fee.toFixed(2)}`;
+      lastTier = { longest, median, shortest, girth, wtLb, dimLb, billLb, tier, fee };
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2800);
+    }
+
+    function copyShareLink() {
+      const p = new URLSearchParams({
+        u, L: document.getElementById('L').value, W: document.getElementById('W').value, H: document.getElementById('H').value,
+        wt: document.getElementById('wt').value, priceBand: document.getElementById('priceBand').value, isApparel: document.getElementById('isApparel').value
+      });
+      navigator.clipboard.writeText(`${window.location.origin}/fba-size-tier?${p.toString()}`).then(() => showToast('Share link copied!'));
+    }
+
+    function copySummary() {
+      const t = lastTier;
+      const txt = [
+        'BoxFitCalc Amazon US FBA Size Tier Summary',
+        `Packaged Dimensions: ${t.longest.toFixed(1)} x ${t.median.toFixed(1)} x ${t.shortest.toFixed(1)} in (L+G: ${t.girth.toFixed(1)} in)`,
+        `Actual Wt: ${t.wtLb.toFixed(2)} lb | DIM Wt (/139): ${t.dimLb.toFixed(2)} lb | Billable: ${t.billLb.toFixed(2)} lb`,
+        `Size Tier: ${t.tier} | Est. Non-Peak FBA Fee: $${t.fee.toFixed(2)}/unit`,
+        'Calculated at https://boxfitcalc.com/fba-size-tier'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!'));
+    }
+
+    loadParams();
+    calc();
+  </script>
+</body>
+</html>

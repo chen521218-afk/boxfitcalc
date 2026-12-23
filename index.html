@@ -8,6 +8,7 @@
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://boxfitcalc.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BoxFitCalc">
   <meta property="og:title" content="Master Carton Packing &amp; CBM Calculator | BoxFitCalc">
@@ -85,9 +86,11 @@
       <div class="nav-links">
         <a href="/" class="active">Carton Packing</a>
         <a href="/fba-profit">FBA Profit</a>
-        <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+        <a href="/fba-size-tier">FBA Size Tier</a>
+        <a href="/landed-cost">Landed Cost</a>
+        <a href="/break-even-acos">ACOS &amp; CPC</a>
         <a href="/container-cbm">Container CBM</a>
-        <a href="/volumetric-weight">Volumetric Weight</a>
+        <a href="/volumetric-weight">Volumetric Wt</a>
       </div>
     </div>
   </nav>
@@ -173,6 +176,7 @@
 
         <div class="action-bar">
           <button type="button" class="btn-action primary" onclick="copyShareLink()">Copy Share Link</button>
+          <a class="btn-action" id="sendToLandedBtn" href="/landed-cost" style="text-decoration:none;">Calc Landed Cost &rarr;</a>
           <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
           <button type="button" class="btn-action" onclick="window.print()">Print / PDF</button>
           <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
@@ -254,15 +258,19 @@
     <section class="related-tools" aria-label="Related Calculators">
       <a href="/fba-profit" class="tool-link-card">
         <div class="t-title">Calculate Unit Margins: Amazon FBA Profit &amp; ACOS Calculator &rarr;</div>
-        <div class="t-desc">Turn your per-unit freight cost into full landed cost, net margin, ROI, price sensitivity, and CSV export.</div>
+        <div class="t-desc">Turn per-unit freight into full landed cost, net margin, ROI, price sensitivity, and CSV export.</div>
+      </a>
+      <a href="/fba-size-tier" class="tool-link-card">
+        <div class="t-title">Check FBA Fees: 2026 Amazon FBA Size Tier Estimator &rarr;</div>
+        <div class="t-desc">Verify Small Standard vs. Large Standard vs. Small Bulky and uncover packaging trim savings.</div>
+      </a>
+      <a href="/landed-cost" class="tool-link-card">
+        <div class="t-title">Quote Air &amp; Sea PO: Import Landed Cost Calculator &rarr;</div>
+        <div class="t-desc">Convert carton volume/weight and forwarder rates ($/kg or $/CBM) into exact landed cost per unit.</div>
       </a>
       <a href="/container-cbm" class="tool-link-card">
         <div class="t-title">Scale to Ocean Freight: Container &amp; Pallet CBM Calculator &rarr;</div>
-        <div class="t-desc">See how many finalized master cartons fit in a 20ft, 40ft GP, 40ft HQ container, or US FBA pallet.</div>
-      </a>
-      <a href="/volumetric-weight" class="tool-link-card">
-        <div class="t-title">Compare Couriers: Volumetric &amp; Chargeable Weight Calculator &rarr;</div>
-        <div class="t-desc">Compare DHL/FedEx (/5000), Air Cargo (/6000), FBA (/139), and USPS (/166) side-by-side.</div>
+        <div class="t-desc">See how many master cartons fit in a 20ft, 40ft GP, 40ft HQ container, or US FBA pallet.</div>
       </a>
     </section>
 
@@ -292,10 +300,12 @@
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
       <a href="/fba-profit">FBA Profit</a>
-      <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+      <a href="/fba-size-tier">FBA Size Tier</a>
+      <a href="/landed-cost">Landed Cost</a>
+      <a href="/break-even-acos">ACOS &amp; CPC</a>
       <a href="/container-cbm">Container CBM</a>
-      <a href="/volumetric-weight">Volumetric Weight</a>
-      <a href="/privacy">Privacy &amp; Disclosure</a>
+      <a href="/volumetric-weight">Volumetric Wt</a>
+      <a href="/privacy">Privacy &amp; Sponsor</a>
     </div>
   </footer>
 
@@ -379,6 +389,12 @@
       }
       svg.innerHTML = html;
       document.getElementById('svgCaption').textContent = `Top-Down Layer View (${best.nx*best.ny} boxes/layer × ${best.nz} layers)`;
+      const cLcm = unit === 'metric' ? cL : (cL * 2.54);
+      const cWcm = unit === 'metric' ? cW : (cW * 2.54);
+      const cHcm = unit === 'metric' ? cH : (cH * 2.54);
+      const wtKg = unit === 'metric' ? actWt : (actWt * 0.453592);
+      document.getElementById('sendToLandedBtn').href =
+        `/landed-cost?pcsPerCtn=${Math.max(1, best.total)}&cL=${cLcm.toFixed(1)}&cW=${cWcm.toFixed(1)}&cH=${cHcm.toFixed(1)}&ctnWt=${wtKg.toFixed(1)}`;
       lastPack = { cL, cW, cH, pL, pW, pH, best, util, cbm, actWt, volWt, wtU, divisor };
     }
 
