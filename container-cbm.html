@@ -3,9 +3,67 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>20ft & 40ft Container CBM & Pallet Calculator | BoxFitCalc</title>
-  <meta name="description" content="Estimate how many master cartons fit in a 20ft, 40ft, or 40ft HQ shipping container and calculate total CBM and pallet capacity.">
-  <link rel="stylesheet" href="style.css">
+  <title>20ft &amp; 40ft Container CBM &amp; Pallet Calculator | BoxFitCalc</title>
+  <meta name="description" content="Free ocean shipping container and pallet CBM calculator. Estimate total shipment volume, payload weight limits, and how many cartons fit in 20ft, 40ft GP, 40ft HQ containers, and US pallets.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boxfitcalc.com/container-cbm">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoxFitCalc">
+  <meta property="og:title" content="20ft &amp; 40ft Container CBM &amp; Pallet Calculator | BoxFitCalc">
+  <meta property="og:description" content="Calculate shipment CBM and estimate max cartons per 20ft, 40ft GP, 40ft HQ container, and standard US 48x40 pallets.">
+  <meta property="og:url" content="https://boxfitcalc.com/container-cbm">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "20ft & 40ft Container CBM & Pallet Calculator",
+        "url": "https://boxfitcalc.com/container-cbm",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free container load and pallet CBM calculator for estimating shipment volume, weight capacity, and carton counts for 20ft, 40ft GP, 40ft HQ containers, and US pallets."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is usable CBM lower than total internal container volume?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Although a 20ft container has about 33.2 CBM of geometric internal volume, gaps between cartons, door clearance, and stacking constraints typically limit practical floor-loaded capacity to about 28 CBM (58 CBM for 40ft GP and 68 CBM for 40ft HQ)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is it cheaper to book a 20ft FCL instead of LCL ocean freight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Once a shipment exceeds roughly 13 to 15 CBM, booking a full 20ft container (FCL) often costs less per cubic meter than LCL consolidation and avoids extra destination warehouse handling fees and delays."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does payload weight limit container carton capacity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Heavy products can hit a container's maximum payload (~21,700 kg for 20ft or ~26,500 kg for 40ft depending on road limits) before filling all cubic volume. This calculator checks both volume and weight caps and shows the safer lower figure."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav>
@@ -13,46 +71,44 @@
       <a href="/" class="brand">BoxFitCalc</a>
       <div class="nav-links">
         <a href="/">Carton Packing</a>
-        <a href="fba-profit.html">FBA Profit & ACOS</a>
-        <a href="container-cbm.html" class="active">Container & Pallet</a>
+        <a href="/fba-profit">FBA Profit &amp; ACOS</a>
+        <a href="/container-cbm" class="active">Container &amp; Pallet</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main class="container">
     <header>
-      <h1>Container Load & Pallet CBM Calculator</h1>
-      <p>Instantly calculate total shipment CBM and estimate maximum cartons per 20ft, 40ft GP, 40ft HQ container, and standard US/Euro pallets.</p>
+      <h1>Container Load &amp; Pallet CBM Calculator</h1>
+      <p>Instantly calculate total shipment CBM, gross weight, and maximum cartons per 20ft GP, 40ft GP, 40ft HQ ocean container, and standard US pallets.</p>
     </header>
-
-    <div class="ad-slot">AdSense Responsive Banner Slot</div>
 
     <div class="grid">
       <div class="card">
         <div class="section-title">
-          <span>Carton & Shipment Info</span>
+          <span>Carton &amp; Shipment Info</span>
           <div class="unit-toggle">
-            <button class="unit-btn active" id="btnM" onclick="setU('m')">cm / kg</button>
-            <button class="unit-btn" id="btnI" onclick="setU('i')">in / lb</button>
+            <button type="button" class="unit-btn active" id="btnM" onclick="setU('m')">cm / kg</button>
+            <button type="button" class="unit-btn" id="btnI" onclick="setU('i')">in / lb</button>
           </div>
         </div>
 
         <div class="input-group">
-          <label class="input-label">Master Carton Dimensions (L × W × H)</label>
+          <label class="input-label">Master Carton Dimensions (L &times; W &times; H)</label>
           <div class="dim-row">
-            <div class="field"><input type="number" id="L" value="60" min="1" oninput="calc()"><span class="ul">cm</span></div>
-            <div class="field"><input type="number" id="W" value="40" min="1" oninput="calc()"><span class="ul">cm</span></div>
-            <div class="field"><input type="number" id="H" value="40" min="1" oninput="calc()"><span class="ul">cm</span></div>
+            <div class="field"><input type="number" id="L" value="60" min="1" aria-label="Carton Length" oninput="calc()"><span class="ul">cm</span></div>
+            <div class="field"><input type="number" id="W" value="40" min="1" aria-label="Carton Width" oninput="calc()"><span class="ul">cm</span></div>
+            <div class="field"><input type="number" id="H" value="40" min="1" aria-label="Carton Height" oninput="calc()"><span class="ul">cm</span></div>
           </div>
         </div>
 
         <div class="input-group two-col" style="margin-bottom:0;">
           <div>
-            <label class="input-label">Carton Gross Weight</label>
+            <label class="input-label" for="wt">Carton Gross Weight</label>
             <div class="field"><input type="number" id="wt" value="15" min="0" step="0.1" oninput="calc()"><span class="uw">kg</span></div>
           </div>
           <div>
-            <label class="input-label">Total Cartons to Ship</label>
+            <label class="input-label" for="qty">Total Cartons to Ship</label>
             <div class="field"><input type="number" id="qty" value="100" min="1" oninput="calc()"><span>ctns</span></div>
           </div>
         </div>
@@ -61,7 +117,7 @@
       <div class="card">
         <div class="hero-metric">
           <div class="label">TOTAL SHIPMENT VOLUME</div>
-          <div class="value" id="totCbm">0.00 m³</div>
+          <div class="value" id="totCbm">0.00 m&sup3;</div>
           <div class="sub" id="totWt">Total Gross Weight: 0 kg</div>
         </div>
 
@@ -69,27 +125,92 @@
           <div class="stat-box"><div class="s-label">Est. 20ft GP (28 CBM usable)</div><div class="s-val" id="c20">0 ctns</div></div>
           <div class="stat-box"><div class="s-label">Est. 40ft GP (58 CBM usable)</div><div class="s-val" id="c40">0 ctns</div></div>
           <div class="stat-box"><div class="s-label">Est. 40ft HQ (68 CBM usable)</div><div class="s-val" id="c40hq">0 ctns</div></div>
-          <div class="stat-box"><div class="s-label">US Pallet (48×40×60 in)</div><div class="s-val" id="cPal">0 ctns</div></div>
+          <div class="stat-box"><div class="s-label">US Pallet (48&times;40&times;60 in)</div><div class="s-val" id="cPal">0 ctns</div></div>
         </div>
       </div>
     </div>
+
+    <section class="guide-section">
+      <h2>Standard Shipping Container &amp; Pallet Specifications</h2>
+      <div class="guide-card">
+        <h3>Container Dimensions, Usable CBM &amp; Payload Reference</h3>
+        <p>When booking ocean freight from Asia to the US or Europe, always compare usable CBM against both sea container payload limits and destination road weight limits.</p>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Container / Pallet Type</th>
+                <th>Internal Dimensions (L &times; W &times; H)</th>
+                <th>Total vs. Usable Volume</th>
+                <th>Est. Max Payload</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>20ft Standard (20' GP)</td>
+                <td>5.89 &times; 2.35 &times; 2.39 m</td>
+                <td>33.2 m&sup3; / ~28 m&sup3; usable</td>
+                <td>~21,700 kg (US road ~17.5&ndash;19.5 t)</td>
+              </tr>
+              <tr>
+                <td>40ft Standard (40' GP)</td>
+                <td>12.03 &times; 2.35 &times; 2.39 m</td>
+                <td>67.7 m&sup3; / ~58 m&sup3; usable</td>
+                <td>~26,500 kg (US road ~19.5&ndash;20 t)</td>
+              </tr>
+              <tr>
+                <td>40ft High Cube (40' HQ)</td>
+                <td>12.03 &times; 2.35 &times; 2.69 m</td>
+                <td>76.3 m&sup3; / ~68 m&sup3; usable</td>
+                <td>~26,500 kg (best for bulky goods)</td>
+              </tr>
+              <tr>
+                <td>US GMA Pallet (FBA)</td>
+                <td>48 &times; 40 in (121.9 &times; 101.6 cm), max 72 in H</td>
+                <td>~1.88 m&sup3; at 60 in cargo height</td>
+                <td>Max 1,500 lb (680 kg) per FBA pallet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-tools" aria-label="Related Calculators">
+      <a href="/" class="tool-link-card">
+        <div class="t-title">Optimize Carton Size: Master Carton Packing Calculator &rarr;</div>
+        <div class="t-desc">Find the highest-density inner box orientation before locking your master carton dimensions with your supplier.</div>
+      </a>
+      <a href="/fba-profit" class="tool-link-card">
+        <div class="t-title">Check Net Profit: FBA Landed Cost &amp; ACOS Calculator &rarr;</div>
+        <div class="t-desc">Divide total container ocean freight by total units to calculate accurate landed cost, ROI, and break-even ACOS.</div>
+      </a>
+    </section>
 
     <section class="faq">
       <h2>Shipping Container Usable Capacity Guide</h2>
       <div class="faq-item">
         <h3>Why is usable CBM lower than total internal volume?</h3>
-        <p>While a 20ft container has ~33.2 CBM total volume, dead space between cartons and loading clearance typically limit practical floor-loaded capacity to ~28 CBM (and ~58 CBM for 40ft GP, ~68 CBM for 40ft HQ).</p>
+        <p>While a 20ft container has ~33.2 CBM total internal volume, dead space between cartons, packaging tolerances, and door loading clearance typically limit practical floor-loaded capacity to ~28 CBM (~58 CBM for 40ft GP and ~68 CBM for 40ft HQ). Palletized shipments lose an additional 15%&ndash;20% of usable volume.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When should I switch from LCL to a 20ft FCL container?</h3>
+        <p>As a rule of thumb, once your total cargo volume reaches 13&ndash;15 CBM, booking a full 20ft container (FCL) is often cheaper and faster than LCL consolidation because it eliminates per-CBM destination CFS devanning fees and customs hold risks from other shippers' cargo.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does weight affect how many cartons fit in a container?</h3>
+        <p>Dense products (such as metal hardware, glass, or liquids) hit the container's maximum payload weight well before running out of cubic space. This calculator evaluates both the volume limit and the standard weight payload cap, displaying whichever limit is reached first.</p>
       </div>
     </section>
-  </div>
+  </main>
 
   <footer>
-    <p>&copy; 2026 BoxFitCalc.com · Free E-Commerce & Logistics Calculators</p>
+    <p>&copy; 2026 BoxFitCalc.com &middot; Free E-Commerce &amp; Logistics Calculators</p>
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
-      <a href="fba-profit.html">FBA Profit</a>
-      <a href="container-cbm.html">Container CBM</a>
-      <a href="privacy.html">Privacy Policy & About</a>
+      <a href="/fba-profit">FBA Profit</a>
+      <a href="/container-cbm">Container CBM</a>
+      <a href="/privacy">Privacy Policy &amp; About</a>
     </div>
   </footer>
 
@@ -113,13 +234,13 @@
       const totCbm = cbmOne * qty;
       const totWt = wt * qty;
 
-      // 考虑载重限制 (20ft ~21700kg, 40ft ~26500kg)
+      // Account for payload caps (20ft ~21700kg, 40ft ~26500kg)
       const wtKg = u === 'm' ? wt : wt * 0.453592;
       const max20 = Math.min(Math.floor(28 / cbmOne), wtKg > 0 ? Math.floor(21700 / wtKg) : 999999);
       const max40 = Math.min(Math.floor(58 / cbmOne), wtKg > 0 ? Math.floor(26500 / wtKg) : 999999);
       const max40hq = Math.min(Math.floor(68 / cbmOne), wtKg > 0 ? Math.floor(26500 / wtKg) : 999999);
 
-      // 美标托盘 121.9 x 101.6 x 152.4 cm (48x40x60 in)
+      // US pallet 121.9 x 101.6 x 152.4 cm (48x40x60 in)
       const Lcm = u === 'm' ? L : L * 2.54, Wcm = u === 'm' ? W : W * 2.54, Hcm = u === 'm' ? H : H * 2.54;
       const pal1 = Math.floor(121.9/Lcm) * Math.floor(101.6/Wcm) * Math.floor(152.4/Hcm);
       const pal2 = Math.floor(121.9/Wcm) * Math.floor(101.6/Lcm) * Math.floor(152.4/Hcm);

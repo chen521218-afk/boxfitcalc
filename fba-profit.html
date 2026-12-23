@@ -3,9 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FBA Landed Cost, Profit & ACOS Calculator | BoxFitCalc</title>
-  <meta name="description" content="Calculate e-commerce landed cost, net profit, ROI, break-even ACOS, and recommended selling price for target profit margins.">
-  <link rel="stylesheet" href="style.css">
+  <title>FBA Landed Cost, Profit &amp; ACOS Calculator | BoxFitCalc</title>
+  <meta name="description" content="Free Amazon FBA landed cost, profit margin, ROI, and break-even ACOS calculator. Reverse-calculate the exact selling price needed for your target net profit margin.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boxfitcalc.com/fba-profit">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoxFitCalc">
+  <meta property="og:title" content="FBA Landed Cost, Profit &amp; ACOS Calculator | BoxFitCalc">
+  <meta property="og:description" content="Calculate Amazon FBA landed cost, net profit, ROI, break-even ACOS, and recommended selling price for target net margins.">
+  <meta property="og:url" content="https://boxfitcalc.com/fba-profit">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "FBA Landed Cost, Profit & ACOS Calculator",
+        "url": "https://boxfitcalc.com/fba-profit",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free e-commerce unit economics calculator for Amazon FBA landed cost, net profit margin, ROI, break-even ACOS, and target margin selling price."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Break-Even ACOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Break-even ACOS is your profit margin before advertising spend. If your Amazon PPC ACOS stays below your break-even ACOS, your ad-driven orders remain profitable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Landed Cost calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Landed Cost equals Product Manufacturing Cost (EXW or FOB) plus Import Duty (Product Cost multiplied by Duty Percentage) plus International Freight Shipping per Unit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between ACOS and TACOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ACOS measures ad spend divided by ad-attributed sales, while TACOS (Total Advertising Cost of Sales) divides ad spend by total revenue including organic sales. Using TACOS in unit economics reflects your true blended profit per unit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a healthy net profit margin for Amazon FBA private label?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most Amazon FBA sellers aim for at least 20% to 30% net margin after landed cost, referral fees, fulfillment fees, and blended ad spend (TACOS) to absorb returns, storage fees, and seasonal CPC spikes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav>
@@ -13,19 +79,17 @@
       <a href="/" class="brand">BoxFitCalc</a>
       <div class="nav-links">
         <a href="/">Carton Packing</a>
-        <a href="fba-profit.html" class="active">FBA Profit & ACOS</a>
-        <a href="container-cbm.html">Container & Pallet</a>
+        <a href="/fba-profit" class="active">FBA Profit &amp; ACOS</a>
+        <a href="/container-cbm">Container &amp; Pallet</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main class="container">
     <header>
-      <h1>Landed Cost, Profit & Break-Even ACOS Calculator</h1>
-      <p>Factor in manufacturing, freight, customs duty, referral fees, fulfillment, and PPC ads to find your true net margin and target price.</p>
+      <h1>Landed Cost, Profit &amp; Break-Even ACOS Calculator</h1>
+      <p>Factor in manufacturing cost, international freight, import tariff, referral fees, FBA fulfillment, and PPC ad spend to find your true net margin, ROI, and target selling price.</p>
     </header>
-
-    <div class="ad-slot">AdSense Responsive Banner Slot</div>
 
     <div class="grid">
       <div class="card">
@@ -33,44 +97,44 @@
 
         <div class="input-group two-col">
           <div>
-            <label class="input-label">Selling Price</label>
+            <label class="input-label" for="price">Selling Price</label>
             <div class="field"><input type="number" id="price" value="29.99" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
           <div>
-            <label class="input-label">Product Cost (EXW/FOB)</label>
+            <label class="input-label" for="cogs">Product Cost (EXW/FOB)</label>
             <div class="field"><input type="number" id="cogs" value="6.50" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
         </div>
 
         <div class="input-group two-col">
           <div>
-            <label class="input-label">Freight Shipping / Unit</label>
+            <label class="input-label" for="ship">Freight Shipping / Unit</label>
             <div class="field"><input type="number" id="ship" value="2.20" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
           <div>
-            <label class="input-label">Import Duty / Tariff</label>
+            <label class="input-label" for="duty">Import Duty / Tariff</label>
             <div class="field"><input type="number" id="duty" value="10" min="0" step="0.5" oninput="calc()"><span>%</span></div>
           </div>
         </div>
 
         <div class="input-group two-col">
           <div>
-            <label class="input-label">Platform Referral Fee</label>
+            <label class="input-label" for="refFee">Platform Referral Fee</label>
             <div class="field"><input type="number" id="refFee" value="15" min="0" step="0.5" oninput="calc()"><span>%</span></div>
           </div>
           <div>
-            <label class="input-label">Fulfillment / Pick & Pack</label>
+            <label class="input-label" for="fbaFee">Fulfillment / Pick &amp; Pack</label>
             <div class="field"><input type="number" id="fbaFee" value="5.40" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
         </div>
 
         <div class="input-group two-col" style="margin-bottom:0;">
           <div>
-            <label class="input-label">Est. PPC Ad Spend (TACOS)</label>
+            <label class="input-label" for="adPct">Est. PPC Ad Spend (TACOS)</label>
             <div class="field"><input type="number" id="adPct" value="10" min="0" step="0.5" oninput="calc()"><span>%</span></div>
           </div>
           <div>
-            <label class="input-label">Target Net Margin</label>
+            <label class="input-label" for="targetM">Target Net Margin</label>
             <div class="field"><input type="number" id="targetM" value="25" min="1" max="80" step="1" oninput="calc()"><span>%</span></div>
           </div>
         </div>
@@ -80,38 +144,120 @@
         <div class="hero-metric">
           <div class="label">NET PROFIT PER UNIT</div>
           <div class="value" id="resProfit">$0.00</div>
-          <div class="sub" id="resMargin">0% Net Margin · 0% ROI</div>
+          <div class="sub" id="resMargin">0% Net Margin &middot; 0% ROI</div>
         </div>
 
         <div class="stats-grid">
           <div class="stat-box"><div class="s-label">Total Landed Cost</div><div class="s-val" id="resLanded">$0.00</div></div>
           <div class="stat-box"><div class="s-label">Break-Even ACOS</div><div class="s-val" id="resBeAcos">0%</div></div>
-          <div class="stat-box"><div class="s-label">Total Platform & Ad Fees</div><div class="s-val" id="resFees">$0.00</div></div>
+          <div class="stat-box"><div class="s-label">Total Platform &amp; Ad Fees</div><div class="s-val" id="resFees">$0.00</div></div>
           <div class="stat-box"><div class="s-label" id="lblTarget">Price for 25% Margin</div><div class="s-val" id="resTargetPrice">$0.00</div></div>
         </div>
       </div>
     </div>
 
+    <section class="guide-section">
+      <h2>FBA Profit Formulas &amp; Seller Margin Benchmarks</h2>
+      <div class="guide-card">
+        <h3>How Every Metric Is Calculated</h3>
+        <p>All calculations run instantaneously in your browser using standard e-commerce unit economics formulas, including a reverse-pricing formula to help you set profitable retail prices before launching.</p>
+        <div class="formula-list">
+          <div class="formula-box">
+            <strong>Total Landed Cost</strong>
+            <code>Landed = COGS &times; (1 + Duty%) + Freight/Unit</code>
+          </div>
+          <div class="formula-box">
+            <strong>Break-Even ACOS</strong>
+            <code>BE-ACOS = (Price &minus; Landed &minus; Referral &minus; FBA Fee) / Price</code>
+          </div>
+          <div class="formula-box">
+            <strong>Return on Investment (ROI)</strong>
+            <code>ROI = (Net Profit / Total Landed Cost) &times; 100%</code>
+          </div>
+          <div class="formula-box">
+            <strong>Target Margin Selling Price</strong>
+            <code>Price = (Landed + FBA Fee) / (1 &minus; Ref% &minus; TACOS% &minus; Margin%)</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>Healthy Amazon FBA Margin &amp; ACOS Benchmarks</h3>
+        <p>Use these practical reference ranges when vetting new products or auditing existing SKUs. Remember to leave extra buffer for FBA monthly storage, inbound placement fees, and customer return rates (typically 2%&ndash;5%).</p>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Price Tier</th>
+                <th>Target Net Margin</th>
+                <th>Typical Break-Even ACOS</th>
+                <th>Recommended Blended TACOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Entry ($15 &ndash; $35)</td>
+                <td>20% &ndash; 25%</td>
+                <td>28% &ndash; 38%</td>
+                <td>8% &ndash; 14%</td>
+              </tr>
+              <tr>
+                <td>Mid-Range ($35 &ndash; $80)</td>
+                <td>25% &ndash; 32%</td>
+                <td>35% &ndash; 45%</td>
+                <td>10% &ndash; 15%</td>
+              </tr>
+              <tr>
+                <td>Premium ($80+)</td>
+                <td>28% &ndash; 38%</td>
+                <td>40% &ndash; 50%+</td>
+                <td>10% &ndash; 18%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-tools" aria-label="Related Calculators">
+      <a href="/" class="tool-link-card">
+        <div class="t-title">Reduce Freight/Unit: Master Carton Packing Calculator &rarr;</div>
+        <div class="t-desc">Optimize box orientation and cut volumetric weight to lower the freight shipping cost per unit you enter above.</div>
+      </a>
+      <a href="/container-cbm" class="tool-link-card">
+        <div class="t-title">Plan Ocean Freight: Container &amp; Pallet CBM Calculator &rarr;</div>
+        <div class="t-desc">Estimate total shipment CBM and container utilization for 20ft, 40ft GP, and 40ft HQ ocean shipments.</div>
+      </a>
+    </section>
+
     <section class="faq">
-      <h2>Understanding Landed Cost & Break-Even ACOS</h2>
+      <h2>Understanding Landed Cost &amp; Break-Even ACOS</h2>
       <div class="faq-item">
         <h3>What is Break-Even ACOS?</h3>
-        <p>Break-even ACOS is your profit margin before advertising spend. If your PPC ACOS stays below this percentage, your ad-driven sales remain profitable.</p>
+        <p>Break-even ACOS is your profit margin before advertising spend. If your Amazon PPC ACOS stays below this percentage, your ad-driven sales generate positive profit; if it exceeds break-even ACOS, ad sales lose money unless they drive strong organic rank lift.</p>
       </div>
       <div class="faq-item">
         <h3>How is Landed Cost calculated?</h3>
-        <p>Landed Cost = Product Manufacturing Cost + (Product Cost × Import Duty %) + International Freight per Unit.</p>
+        <p>Landed Cost = Product Manufacturing Cost + (Product Cost &times; Import Duty %) + International Freight per Unit. Including accurate customs duties and freight per unit prevents overestimating your real product margin.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the difference between ACOS and TACOS?</h3>
+        <p>ACOS (Advertising Cost of Sales) divides ad spend by ad-attributed revenue only. TACOS (Total Advertising Cost of Sales) divides ad spend by total revenue (organic + paid). Entering your expected TACOS gives a realistic picture of blended net profit across all orders.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How can I improve net margin without raising price?</h3>
+        <p>The fastest levers are reducing dimensional weight tier (FBA fee tier) and shipping cost per unit. Try adjusting product box dimensions in our <a href="/">Master Carton Packing Calculator</a> to fit more units per carton and lower freight per unit.</p>
       </div>
     </section>
-  </div>
+  </main>
 
   <footer>
-    <p>&copy; 2026 BoxFitCalc.com · Free E-Commerce & Logistics Calculators</p>
+    <p>&copy; 2026 BoxFitCalc.com &middot; Free E-Commerce &amp; Logistics Calculators</p>
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
-      <a href="fba-profit.html">FBA Profit</a>
-      <a href="container-cbm.html">Container CBM</a>
-      <a href="privacy.html">Privacy Policy & About</a>
+      <a href="/fba-profit">FBA Profit</a>
+      <a href="/container-cbm">Container CBM</a>
+      <a href="/privacy">Privacy Policy &amp; About</a>
     </div>
   </footer>
 
@@ -136,7 +282,7 @@
       const profitBeforeAds = price - landed - refAmt - fbaFee;
       const beAcos = price > 0 ? (profitBeforeAds / price) * 100 : 0;
 
-      // 反推目标利润率售价: P = (landed + fbaFee) / (1 - refPct - adPct - targetM)
+      // Target price formula: P = (landed + fbaFee) / (1 - refPct - adPct - targetM)
       const denom = 1 - refPct - adPct - targetM;
       const targetPrice = denom > 0 ? (landed + fbaFee) / denom : 0;
 

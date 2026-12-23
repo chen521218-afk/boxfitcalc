@@ -12,7 +12,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 nav {
   background: #fff;
@@ -44,18 +44,8 @@ nav {
 .container { max-width: 1000px; margin: 0 auto; padding: 28px 16px 60px; }
 header { text-align: center; margin-bottom: 24px; }
 header h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-header p { color: var(--muted); font-size: 0.96rem; max-width: 640px; margin: 0 auto; }
+header p { color: var(--muted); font-size: 0.96rem; max-width: 680px; margin: 0 auto; }
 
-.ad-slot {
-  background: #f1f5f9;
-  border: 1px dashed #cbd5e1;
-  color: #94a3b8;
-  text-align: center;
-  padding: 14px;
-  margin: 20px 0;
-  border-radius: 8px;
-  font-size: 0.82rem;
-}
 .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 24px; align-items: start; }
 @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
 
@@ -120,11 +110,90 @@ select { padding-right: 10px; }
 .svg-caption { font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
 svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
-.faq { margin-top: 36px; }
-.faq h2 { font-size: 1.2rem; margin-bottom: 14px; }
+.guide-section { margin-top: 32px; }
+.guide-section h2 { font-size: 1.25rem; margin-bottom: 12px; }
+.guide-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+}
+.guide-card h3 { font-size: 1.02rem; margin-bottom: 8px; }
+.guide-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+.guide-card p:last-child { margin-bottom: 0; }
+.guide-card ul { padding-left: 20px; color: var(--muted); font-size: 0.92rem; }
+.guide-card li { margin-bottom: 6px; }
+.guide-card a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.guide-card a:hover { text-decoration: underline; }
+
+.table-wrap { overflow-x: auto; margin-top: 10px; }
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.ref-table th, .ref-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.ref-table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: var(--text);
+}
+.ref-table td { color: var(--muted); }
+.ref-table tbody tr:last-child td { border-bottom: none; }
+
+.formula-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 768px) { .formula-list { grid-template-columns: 1fr; } }
+.formula-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.formula-box strong { display: block; font-size: 0.86rem; color: var(--text); margin-bottom: 4px; }
+.formula-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.82rem;
+  color: #1e40af;
+  word-break: break-word;
+}
+
+.related-tools {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 28px;
+}
+@media (max-width: 640px) { .related-tools { grid-template-columns: 1fr; } }
+.tool-link-card {
+  display: block;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.tool-link-card:hover { border-color: var(--primary); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08); }
+.tool-link-card .t-title { font-size: 0.96rem; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+.tool-link-card .t-desc { font-size: 0.86rem; color: var(--muted); }
+
+.faq { margin-top: 32px; }
+.faq h2 { font-size: 1.25rem; margin-bottom: 14px; }
 .faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; }
 .faq-item h3 { font-size: 0.98rem; margin-bottom: 6px; }
 .faq-item p { font-size: 0.9rem; color: var(--muted); }
+.faq-item a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.faq-item a:hover { text-decoration: underline; }
 
 footer {
   border-top: 1px solid var(--border);

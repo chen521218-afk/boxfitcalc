@@ -3,9 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master Carton Packing & CBM Calculator | BoxFitCalc</title>
-  <meta name="description" content="Free online master carton packing calculator. Automatically find the optimal box orientation, max units per carton, CBM, and chargeable volumetric weight.">
-  <link rel="stylesheet" href="style.css">
+  <title>Master Carton Packing &amp; CBM Calculator | BoxFitCalc</title>
+  <meta name="description" content="Free online master carton packing calculator. Automatically find the optimal 3D box orientation, max units per carton, CBM, space utilization, and chargeable volumetric weight.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boxfitcalc.com/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoxFitCalc">
+  <meta property="og:title" content="Master Carton Packing &amp; CBM Calculator | BoxFitCalc">
+  <meta property="og:description" content="Calculate the optimal 3D box orientation, maximum units per master carton, CBM, and chargeable volumetric weight for Amazon FBA and air/ocean freight.">
+  <meta property="og:url" content="https://boxfitcalc.com/">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "BoxFitCalc",
+        "url": "https://boxfitcalc.com/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "Master Carton Packing & CBM Calculator",
+        "url": "https://boxfitcalc.com/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free online master carton packing calculator that evaluates all 6 box orientations to maximize units per carton, space utilization, CBM, and volumetric weight."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does this calculator find the best box orientation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It evaluates all 6 possible 3D orthogonal rotations of your product box inside the master carton inner dimensions and selects the orientation that fits the highest total number of units."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Chargeable Weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Carriers like DHL, UPS, FedEx, and Amazon FBA bill freight based on whichever is higher: actual gross weight or volumetric (dimensional) weight calculated from the carton's dimensions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I enter inner or outer master carton dimensions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use inner carton dimensions when calculating how many product boxes fit inside. Note that double-wall corrugated cartons add roughly 1 to 1.5 cm (0.5 in) to outer dimensions, which carriers use when billing volumetric weight."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Amazon FBA standard master carton limits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For US Amazon FBA standard-size shipments, boxes containing multiple units generally must not exceed 25 inches (63.5 cm) on any side and must weigh no more than 50 lb (22.68 kg)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <nav>
@@ -13,61 +84,59 @@
       <a href="/" class="brand">BoxFitCalc</a>
       <div class="nav-links">
         <a href="/" class="active">Carton Packing</a>
-        <a href="fba-profit.html">FBA Profit & ACOS</a>
-        <a href="container-cbm.html">Container & Pallet</a>
+        <a href="/fba-profit">FBA Profit &amp; ACOS</a>
+        <a href="/container-cbm">Container &amp; Pallet</a>
       </div>
     </div>
   </nav>
 
-  <div class="container">
+  <main class="container">
     <header>
-      <h1>Master Carton Packing & CBM Calculator</h1>
-      <p>Automatically calculate the optimal box orientation, maximum units per master carton, space utilization, and chargeable volumetric weight.</p>
+      <h1>Master Carton Packing &amp; CBM Calculator</h1>
+      <p>Automatically calculate the optimal 3D box orientation, maximum units per master carton, space utilization, CBM, and chargeable volumetric weight.</p>
     </header>
-
-    <div class="ad-slot">AdSense Responsive Banner Slot</div>
 
     <div class="grid">
       <div class="card">
         <div class="section-title">
-          <span>Dimensions & Weight</span>
+          <span>Dimensions &amp; Weight</span>
           <div class="unit-toggle">
-            <button class="unit-btn active" id="btnMetric" onclick="setUnit('metric')">cm / kg</button>
-            <button class="unit-btn" id="btnImperial" onclick="setUnit('imperial')">in / lb</button>
+            <button type="button" class="unit-btn active" id="btnMetric" onclick="setUnit('metric')">cm / kg</button>
+            <button type="button" class="unit-btn" id="btnImperial" onclick="setUnit('imperial')">in / lb</button>
           </div>
         </div>
 
         <div class="input-group">
-          <label class="input-label">Master Carton Inner Dimensions (L × W × H)</label>
+          <label class="input-label">Master Carton Inner Dimensions (L &times; W &times; H)</label>
           <div class="dim-row">
-            <div class="field"><input type="number" id="cL" value="60" min="1" oninput="calc()"><span class="u-len">cm</span></div>
-            <div class="field"><input type="number" id="cW" value="40" min="1" oninput="calc()"><span class="u-len">cm</span></div>
-            <div class="field"><input type="number" id="cH" value="40" min="1" oninput="calc()"><span class="u-len">cm</span></div>
+            <div class="field"><input type="number" id="cL" value="60" min="1" aria-label="Carton Length" oninput="calc()"><span class="u-len">cm</span></div>
+            <div class="field"><input type="number" id="cW" value="40" min="1" aria-label="Carton Width" oninput="calc()"><span class="u-len">cm</span></div>
+            <div class="field"><input type="number" id="cH" value="40" min="1" aria-label="Carton Height" oninput="calc()"><span class="u-len">cm</span></div>
           </div>
         </div>
 
         <div class="input-group">
-          <label class="input-label">Product / Inner Box Dimensions (L × W × H)</label>
+          <label class="input-label">Product / Inner Box Dimensions (L &times; W &times; H)</label>
           <div class="dim-row">
-            <div class="field"><input type="number" id="pL" value="18" min="0.1" oninput="calc()"><span class="u-len">cm</span></div>
-            <div class="field"><input type="number" id="pW" value="12" min="0.1" oninput="calc()"><span class="u-len">cm</span></div>
-            <div class="field"><input type="number" id="pH" value="9" min="0.1" oninput="calc()"><span class="u-len">cm</span></div>
+            <div class="field"><input type="number" id="pL" value="18" min="0.1" aria-label="Product Length" oninput="calc()"><span class="u-len">cm</span></div>
+            <div class="field"><input type="number" id="pW" value="12" min="0.1" aria-label="Product Width" oninput="calc()"><span class="u-len">cm</span></div>
+            <div class="field"><input type="number" id="pH" value="9" min="0.1" aria-label="Product Height" oninput="calc()"><span class="u-len">cm</span></div>
           </div>
         </div>
 
         <div class="input-group two-col">
           <div>
-            <label class="input-label">Single Unit Weight</label>
+            <label class="input-label" for="pWeight">Single Unit Weight</label>
             <div class="field"><input type="number" id="pWeight" value="0.35" min="0" step="0.01" oninput="calc()"><span class="u-wt">kg</span></div>
           </div>
           <div>
-            <label class="input-label">Empty Carton Weight</label>
+            <label class="input-label" for="cWeight">Empty Carton Weight</label>
             <div class="field"><input type="number" id="cWeight" value="0.8" min="0" step="0.05" oninput="calc()"><span class="u-wt">kg</span></div>
           </div>
         </div>
 
         <div class="input-group" style="margin-bottom:0;">
-          <label class="input-label">Volumetric Weight Divisor</label>
+          <label class="input-label" for="divisor">Volumetric Weight Divisor</label>
           <select id="divisor" onchange="calc()">
             <option value="5000">5000 (DHL / FedEx / UPS Air - cm)</option>
             <option value="6000">6000 (Air Freight / Special Line - cm)</option>
@@ -81,12 +150,12 @@
         <div class="hero-metric">
           <div class="label">OPTIMAL PACKING CAPACITY</div>
           <div class="value" id="resTotal">0 units</div>
-          <div class="sub" id="resLayout">0 × 0 per layer · 0 layers high</div>
+          <div class="sub" id="resLayout">0 &times; 0 per layer &middot; 0 layers high</div>
         </div>
 
         <div class="stats-grid">
           <div class="stat-box"><div class="s-label">Space Utilization</div><div class="s-val" id="resUtil">0%</div></div>
-          <div class="stat-box"><div class="s-label">Carton Volume (CBM)</div><div class="s-val" id="resCbm">0.000 m³</div></div>
+          <div class="stat-box"><div class="s-label">Carton Volume (CBM)</div><div class="s-val" id="resCbm">0.000 m&sup3;</div></div>
           <div class="stat-box"><div class="s-label">Gross Actual Weight</div><div class="s-val" id="resActWt">0 kg</div></div>
           <div class="stat-box"><div class="s-label">Volumetric Weight</div><div class="s-val" id="resVolWt">0 kg</div></div>
         </div>
@@ -98,26 +167,114 @@
       </div>
     </div>
 
+    <section class="guide-section">
+      <h2>Carton Packing Formulas &amp; Carrier Volumetric Divisors</h2>
+      <div class="guide-card">
+        <h3>Key Packing &amp; Freight Formulas</h3>
+        <p>Optimizing your master carton layout directly lowers per-unit shipping costs by minimizing wasted air space and preventing volumetric weight surcharges.</p>
+        <div class="formula-list">
+          <div class="formula-box">
+            <strong>Carton Volume (CBM)</strong>
+            <code>CBM = (L &times; W &times; H in cm) / 1,000,000</code>
+          </div>
+          <div class="formula-box">
+            <strong>Volumetric Weight (Metric)</strong>
+            <code>Vol Weight (kg) = (L &times; W &times; H in cm) / Divisor</code>
+          </div>
+          <div class="formula-box">
+            <strong>Space Utilization (%)</strong>
+            <code>Util = (Total Units &times; Unit Volume) / Carton Volume &times; 100</code>
+          </div>
+          <div class="formula-box">
+            <strong>Chargeable Weight</strong>
+            <code>Chargeable = max(Actual Gross Weight, Volumetric Weight)</code>
+          </div>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>Common Carrier Volumetric Divisors &amp; FBA Box Limits</h3>
+        <p>Select the divisor that matches your carrier quote. When volumetric weight exceeds actual weight, tightening product packaging by even 1 cm can unlock an extra row of units and cut freight costs per unit.</p>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Shipping Method / Carrier</th>
+                <th>Divisor</th>
+                <th>Unit System</th>
+                <th>Typical Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DHL / UPS / FedEx International Express</td>
+                <td>5000</td>
+                <td>cm / kg</td>
+                <td>Fast door-to-door air courier shipments</td>
+              </tr>
+              <tr>
+                <td>Air Freight / Dedicated FBA Air Line</td>
+                <td>6000</td>
+                <td>cm / kg</td>
+                <td>Commercial air cargo &amp; DDP air forwarding</td>
+              </tr>
+              <tr>
+                <td>US Domestic Express / Amazon FBA DIM</td>
+                <td>139</td>
+                <td>in / lb</td>
+                <td>UPS/FedEx US ground &amp; FBA dimensional weight</td>
+              </tr>
+              <tr>
+                <td>US Standard Air / Postal</td>
+                <td>166</td>
+                <td>in / lb</td>
+                <td>USPS / domestic parcel dimensional pricing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-tools" aria-label="Related Calculators">
+      <a href="/container-cbm" class="tool-link-card">
+        <div class="t-title">Next Step: Container &amp; Pallet CBM Calculator &rarr;</div>
+        <div class="t-desc">Take your finalized master carton dimensions and calculate how many cartons fit in a 20ft, 40ft, 40ft HQ container, or US pallet.</div>
+      </a>
+      <a href="/fba-profit" class="tool-link-card">
+        <div class="t-title">Calculate Unit Margins: FBA Profit &amp; ACOS Calculator &rarr;</div>
+        <div class="t-desc">Turn your per-unit freight cost into full landed cost, net margin, ROI, and break-even ACOS targets.</div>
+      </a>
+    </section>
+
     <section class="faq">
-      <h2>How Master Carton Packing & Volumetric Weight Work</h2>
+      <h2>Frequently Asked Questions</h2>
       <div class="faq-item">
         <h3>How does this calculator find the best box orientation?</h3>
-        <p>It automatically tests all 6 possible 3D rotations of your product box inside the master carton and selects the layout that maximizes total units per carton.</p>
+        <p>It automatically tests all 6 possible 3D orthogonal rotations of your product box inside the master carton and selects the uniform layout that maximizes total units per carton.</p>
       </div>
       <div class="faq-item">
         <h3>What is Chargeable Weight?</h3>
-        <p>Carriers like DHL, UPS, FedEx, and Amazon FBA charge based on whichever is greater: actual gross weight or volumetric (dimensional) weight.</p>
+        <p>Carriers like DHL, UPS, FedEx, and Amazon FBA bill based on whichever is greater: actual gross weight or volumetric (dimensional) weight. When your box is light but bulky, volumetric weight becomes the chargeable weight.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I use inner or outer carton dimensions?</h3>
+        <p>Enter the carton's inner dimensions to ensure your inner product boxes physically fit without crushing. Keep in mind that 5-ply double-wall corrugated cardboard adds roughly 1 to 1.5 cm to outer dimensions, which freight forwarders measure for final CBM and dimensional billing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What are Amazon FBA master carton size and weight limits?</h3>
+        <p>For US Amazon FBA shipments containing multiple standard-size units, cartons generally cannot exceed 25 inches (63.5 cm) on any side and must stay at or below 50 lb (22.68 kg) unless containing a single oversize item. Keep carton gross weight around 15&ndash;22 kg for safer handling and easier compliance.</p>
       </div>
     </section>
-  </div>
+  </main>
 
   <footer>
-    <p>&copy; 2026 BoxFitCalc.com · Free E-Commerce & Logistics Calculators</p>
+    <p>&copy; 2026 BoxFitCalc.com &middot; Free E-Commerce &amp; Logistics Calculators</p>
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
-      <a href="fba-profit.html">FBA Profit</a>
-      <a href="container-cbm.html">Container CBM</a>
-      <a href="privacy.html">Privacy Policy & About</a>
+      <a href="/fba-profit">FBA Profit</a>
+      <a href="/container-cbm">Container CBM</a>
+      <a href="/privacy">Privacy Policy &amp; About</a>
     </div>
   </footer>
 
