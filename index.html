@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Master Carton Packing &amp; CBM Calculator | BoxFitCalc</title>
-  <meta name="description" content="Free online master carton packing calculator. Automatically find the optimal 3D box orientation, max units per carton, CBM, space utilization, and chargeable volumetric weight.">
+  <meta name="description" content="Free online master carton packing calculator. Automatically find the optimal 3D box orientation, max units per carton, CBM, space utilization, Amazon FBA box limit checks, and volumetric weight.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://boxfitcalc.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BoxFitCalc">
   <meta property="og:title" content="Master Carton Packing &amp; CBM Calculator | BoxFitCalc">
-  <meta property="og:description" content="Calculate the optimal 3D box orientation, maximum units per master carton, CBM, and chargeable volumetric weight for Amazon FBA and air/ocean freight.">
+  <meta property="og:description" content="Calculate the optimal 3D box orientation, maximum units per master carton, CBM, FBA 25-inch/50-lb compliance, and chargeable volumetric weight.">
   <meta property="og:url" content="https://boxfitcalc.com/">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/style.css">
@@ -35,7 +35,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free online master carton packing calculator that evaluates all 6 box orientations to maximize units per carton, space utilization, CBM, and volumetric weight."
+        "description": "Free online master carton packing calculator that evaluates all 6 box orientations to maximize units per carton, space utilization, CBM, FBA carton compliance, and volumetric weight."
       },
       {
         "@type": "FAQPage",
@@ -81,11 +81,13 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="/" class="brand">BoxFitCalc</a>
+      <a href="/" class="brand"><span class="brand-dot"></span>BoxFitCalc</a>
       <div class="nav-links">
         <a href="/" class="active">Carton Packing</a>
-        <a href="/fba-profit">FBA Profit &amp; ACOS</a>
-        <a href="/container-cbm">Container &amp; Pallet</a>
+        <a href="/fba-profit">FBA Profit</a>
+        <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+        <a href="/container-cbm">Container CBM</a>
+        <a href="/volumetric-weight">Volumetric Weight</a>
       </div>
     </div>
   </nav>
@@ -93,8 +95,10 @@
   <main class="container">
     <header>
       <h1>Master Carton Packing &amp; CBM Calculator</h1>
-      <p>Automatically calculate the optimal 3D box orientation, maximum units per master carton, space utilization, CBM, and chargeable volumetric weight.</p>
+      <p>Automatically calculate the optimal 3D box orientation, maximum units per master carton, space utilization, Amazon FBA box limit checks, and chargeable volumetric weight.</p>
     </header>
+
+    <div id="sponsorMount"></div>
 
     <div class="grid">
       <div class="card">
@@ -153,6 +157,8 @@
           <div class="sub" id="resLayout">0 &times; 0 per layer &middot; 0 layers high</div>
         </div>
 
+        <div class="alert-banner ok" id="fbaCompliance">Checking Amazon FBA carton limits...</div>
+
         <div class="stats-grid">
           <div class="stat-box"><div class="s-label">Space Utilization</div><div class="s-val" id="resUtil">0%</div></div>
           <div class="stat-box"><div class="s-label">Carton Volume (CBM)</div><div class="s-val" id="resCbm">0.000 m&sup3;</div></div>
@@ -164,8 +170,17 @@
           <div class="svg-caption" id="svgCaption">Top-Down Layer View</div>
           <svg id="packSvg" viewBox="0 0 360 220" width="360" height="220"></svg>
         </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-action primary" onclick="copyShareLink()">Copy Share Link</button>
+          <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
+          <button type="button" class="btn-action" onclick="window.print()">Print / PDF</button>
+          <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
+        </div>
       </div>
     </div>
+
+    <section class="partner-section" id="partnerStack" data-context="logistics"></section>
 
     <section class="guide-section">
       <h2>Carton Packing Formulas &amp; Carrier Volumetric Divisors</h2>
@@ -194,7 +209,7 @@
 
       <div class="guide-card">
         <h3>Common Carrier Volumetric Divisors &amp; FBA Box Limits</h3>
-        <p>Select the divisor that matches your carrier quote. When volumetric weight exceeds actual weight, tightening product packaging by even 1 cm can unlock an extra row of units and cut freight costs per unit.</p>
+        <p>Select the divisor that matches your carrier quote, or compare all 4 carriers side-by-side in our <a href="/volumetric-weight">Volumetric Weight Calculator</a>.</p>
         <div class="table-wrap">
           <table class="ref-table">
             <thead>
@@ -237,13 +252,17 @@
     </section>
 
     <section class="related-tools" aria-label="Related Calculators">
-      <a href="/container-cbm" class="tool-link-card">
-        <div class="t-title">Next Step: Container &amp; Pallet CBM Calculator &rarr;</div>
-        <div class="t-desc">Take your finalized master carton dimensions and calculate how many cartons fit in a 20ft, 40ft, 40ft HQ container, or US pallet.</div>
-      </a>
       <a href="/fba-profit" class="tool-link-card">
-        <div class="t-title">Calculate Unit Margins: FBA Profit &amp; ACOS Calculator &rarr;</div>
-        <div class="t-desc">Turn your per-unit freight cost into full landed cost, net margin, ROI, and break-even ACOS targets.</div>
+        <div class="t-title">Calculate Unit Margins: Amazon FBA Profit &amp; ACOS Calculator &rarr;</div>
+        <div class="t-desc">Turn your per-unit freight cost into full landed cost, net margin, ROI, price sensitivity, and CSV export.</div>
+      </a>
+      <a href="/container-cbm" class="tool-link-card">
+        <div class="t-title">Scale to Ocean Freight: Container &amp; Pallet CBM Calculator &rarr;</div>
+        <div class="t-desc">See how many finalized master cartons fit in a 20ft, 40ft GP, 40ft HQ container, or US FBA pallet.</div>
+      </a>
+      <a href="/volumetric-weight" class="tool-link-card">
+        <div class="t-title">Compare Couriers: Volumetric &amp; Chargeable Weight Calculator &rarr;</div>
+        <div class="t-desc">Compare DHL/FedEx (/5000), Air Cargo (/6000), FBA (/139), and USPS (/166) side-by-side.</div>
       </a>
     </section>
 
@@ -263,7 +282,7 @@
       </div>
       <div class="faq-item">
         <h3>What are Amazon FBA master carton size and weight limits?</h3>
-        <p>For US Amazon FBA shipments containing multiple standard-size units, cartons generally cannot exceed 25 inches (63.5 cm) on any side and must stay at or below 50 lb (22.68 kg) unless containing a single oversize item. Keep carton gross weight around 15&ndash;22 kg for safer handling and easier compliance.</p>
+        <p>For US Amazon FBA shipments containing multiple standard-size units, cartons generally cannot exceed 25 inches (63.5 cm) on any side and must stay at or below 50 lb (22.68 kg) unless containing a single oversize item.</p>
       </div>
     </section>
   </main>
@@ -273,23 +292,41 @@
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
       <a href="/fba-profit">FBA Profit</a>
+      <a href="/break-even-acos">ACOS &amp; Max CPC</a>
       <a href="/container-cbm">Container CBM</a>
-      <a href="/privacy">Privacy Policy &amp; About</a>
+      <a href="/volumetric-weight">Volumetric Weight</a>
+      <a href="/privacy">Privacy &amp; Disclosure</a>
     </div>
   </footer>
 
+  <script src="/monetize-config.js"></script>
   <script>
     let unit = 'metric';
-    function setUnit(newUnit) {
+    let lastPack = {};
+
+    function setUnit(newUnit, keepDivisor) {
       if (unit === newUnit) return;
       unit = newUnit;
       document.getElementById('btnMetric').classList.toggle('active', unit === 'metric');
       document.getElementById('btnImperial').classList.toggle('active', unit === 'imperial');
       document.querySelectorAll('.u-len').forEach(el => el.textContent = unit === 'metric' ? 'cm' : 'in');
       document.querySelectorAll('.u-wt').forEach(el => el.textContent = unit === 'metric' ? 'kg' : 'lb');
-      document.getElementById('divisor').value = unit === 'metric' ? '5000' : '139';
+      if (!keepDivisor) document.getElementById('divisor').value = unit === 'metric' ? '5000' : '139';
       calc();
     }
+
+    function loadParams() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('unit') === 'imperial') setUnit('imperial', true);
+      ['cL', 'cW', 'cH', 'pL', 'pW', 'pH', 'pWeight', 'cWeight'].forEach(id => {
+        if (p.has(id)) {
+          const v = parseFloat(p.get(id));
+          if (!isNaN(v) && v >= 0) document.getElementById(id).value = v;
+        }
+      });
+      if (p.has('divisor')) document.getElementById('divisor').value = p.get('divisor');
+    }
+
     function calc() {
       const cL = +document.getElementById('cL').value || 0, cW = +document.getElementById('cW').value || 0, cH = +document.getElementById('cH').value || 0;
       const pL = +document.getElementById('pL').value || 0, pW = +document.getElementById('pW').value || 0, pH = +document.getElementById('pH').value || 0;
@@ -317,6 +354,21 @@
       document.getElementById('resActWt').innerHTML = `${actWt.toFixed(2)} ${wtU} ${actWt>=volWt?'<span class="badge badge-warn">Chargeable</span>':''}`;
       document.getElementById('resVolWt').innerHTML = `${volWt.toFixed(2)} ${wtU} ${volWt>actWt?'<span class="badge badge-warn">Chargeable</span>':''}`;
 
+      // Amazon US FBA standard carton compliance check (<= 63.5 cm / 25 in, <= 22.68 kg / 50 lb)
+      const maxSideIn = unit === 'metric' ? Math.max(cL, cW, cH) / 2.54 : Math.max(cL, cW, cH);
+      const grossLb = unit === 'metric' ? actWt * 2.20462 : actWt;
+      const issues = [];
+      if (maxSideIn > 25) issues.push(`Side exceeds 25 in / 63.5 cm (${maxSideIn.toFixed(1)} in)`);
+      if (grossLb > 50) issues.push(`Gross weight exceeds 50 lb / 22.68 kg (${grossLb.toFixed(1)} lb)`);
+      const compEl = document.getElementById('fbaCompliance');
+      if (issues.length > 0) {
+        compEl.className = 'alert-banner warn';
+        compEl.textContent = 'Amazon US FBA Limit Alert: ' + issues.join(' · ') + '.';
+      } else {
+        compEl.className = 'alert-banner ok';
+        compEl.textContent = `Amazon US FBA Box Compliant: Max side ${maxSideIn.toFixed(1)} in (<=25 in) · Gross weight ${grossLb.toFixed(1)} lb (<=50 lb).`;
+      }
+
       const svg = document.getElementById('packSvg'), pad = 16;
       const scale = Math.min((360-pad*2)/cL, (220-pad*2)/cW);
       const drawW = cL*scale, drawH = cW*scale, ox = (360-drawW)/2, oy = (220-drawH)/2;
@@ -327,7 +379,41 @@
       }
       svg.innerHTML = html;
       document.getElementById('svgCaption').textContent = `Top-Down Layer View (${best.nx*best.ny} boxes/layer × ${best.nz} layers)`;
+      lastPack = { cL, cW, cH, pL, pW, pH, best, util, cbm, actWt, volWt, wtU, divisor };
     }
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2800);
+    }
+
+    function copyShareLink() {
+      const p = new URLSearchParams({
+        unit,
+        cL: document.getElementById('cL').value, cW: document.getElementById('cW').value, cH: document.getElementById('cH').value,
+        pL: document.getElementById('pL').value, pW: document.getElementById('pW').value, pH: document.getElementById('pH').value,
+        pWeight: document.getElementById('pWeight').value, cWeight: document.getElementById('cWeight').value,
+        divisor: document.getElementById('divisor').value
+      });
+      navigator.clipboard.writeText(`${window.location.origin}/?${p.toString()}`).then(() => showToast('Share link copied!'));
+    }
+
+    function copySummary() {
+      const s = lastPack;
+      const lenU = unit === 'metric' ? 'cm' : 'in';
+      const txt = [
+        'BoxFitCalc Master Carton Packing Summary',
+        `Carton: ${s.cL}x${s.cW}x${s.cH} ${lenU} | Product Box: ${s.pL}x${s.pW}x${s.pH} ${lenU}`,
+        `Max Capacity: ${s.best.total} units/carton (${s.best.nx}x${s.best.ny} per layer x ${s.best.nz} layers)`,
+        `Space Utilization: ${s.util}% | Volume: ${s.cbm} m³`,
+        `Gross Weight: ${s.actWt.toFixed(2)} ${s.wtU} | Volumetric Wt (/${s.divisor}): ${s.volWt.toFixed(2)} ${s.wtU}`,
+        'Calculated at https://boxfitcalc.com/'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!'));
+    }
+
+    loadParams();
     calc();
   </script>
 </body>

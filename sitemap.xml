@@ -8,10 +8,20 @@
   <url>
     <loc>https://boxfitcalc.com/fba-profit</loc>
     <lastmod>2026-12-24</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://boxfitcalc.com/break-even-acos</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://boxfitcalc.com/container-cbm</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://boxfitcalc.com/volumetric-weight</loc>
     <lastmod>2026-12-24</lastmod>
     <priority>0.9</priority>
   </url>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FBA Landed Cost, Profit &amp; ACOS Calculator | BoxFitCalc</title>
-  <meta name="description" content="Free Amazon FBA landed cost, profit margin, ROI, and break-even ACOS calculator. Reverse-calculate the exact selling price needed for your target net profit margin.">
+  <title>Amazon FBA Profit, Landed Cost &amp; Break-Even ACOS Calculator | BoxFitCalc</title>
+  <meta name="description" content="Free Amazon FBA profit and landed cost calculator with category referral presets, refund &amp; storage drag, break-even ACOS, price sensitivity table, shareable links, and CSV export.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://boxfitcalc.com/fba-profit">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BoxFitCalc">
-  <meta property="og:title" content="FBA Landed Cost, Profit &amp; ACOS Calculator | BoxFitCalc">
-  <meta property="og:description" content="Calculate Amazon FBA landed cost, net profit, ROI, break-even ACOS, and recommended selling price for target net margins.">
+  <meta property="og:title" content="Amazon FBA Profit, Landed Cost &amp; Break-Even ACOS Calculator | BoxFitCalc">
+  <meta property="og:description" content="Calculate true Amazon FBA net profit, ROI, monthly earnings, break-even ACOS, and price sensitivity across 5 price points. Export CSV or share link instantly.">
   <meta property="og:url" content="https://boxfitcalc.com/fba-profit">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/style.css">
@@ -21,7 +21,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "FBA Landed Cost, Profit & ACOS Calculator",
+        "name": "Amazon FBA Profit, Landed Cost & ACOS Calculator",
         "url": "https://boxfitcalc.com/fba-profit",
         "applicationCategory": "FinanceApplication",
         "operatingSystem": "All",
@@ -30,7 +30,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free e-commerce unit economics calculator for Amazon FBA landed cost, net profit margin, ROI, break-even ACOS, and target margin selling price."
+        "description": "Free Amazon FBA unit economics calculator with landed cost, category referral fees, return allowance, storage fees, break-even ACOS, monthly profit projection, price sensitivity matrix, and CSV export."
       },
       {
         "@type": "FAQPage",
@@ -40,12 +40,12 @@
             "name": "What is Break-Even ACOS?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Break-even ACOS is your profit margin before advertising spend. If your Amazon PPC ACOS stays below your break-even ACOS, your ad-driven orders remain profitable."
+              "text": "Break-even ACOS is your profit margin before advertising spend. If your Amazon PPC ACOS stays below your break-even ACOS, ad-driven orders remain profitable."
             }
           },
           {
             "@type": "Question",
-            "name": "How is Landed Cost calculated?",
+            "name": "How is Amazon FBA Landed Cost calculated?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Landed Cost equals Product Manufacturing Cost (EXW or FOB) plus Import Duty (Product Cost multiplied by Duty Percentage) plus International Freight Shipping per Unit."
@@ -53,10 +53,10 @@
           },
           {
             "@type": "Question",
-            "name": "What is the difference between ACOS and TACOS?",
+            "name": "Why should I include a Return Allowance and Storage Fee in FBA profit math?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ACOS measures ad spend divided by ad-attributed sales, while TACOS (Total Advertising Cost of Sales) divides ad spend by total revenue including organic sales. Using TACOS in unit economics reflects your true blended profit per unit."
+              "text": "Ignoring customer returns (typically 2% to 5%), monthly FBA storage, and inbound placement fees commonly overstates real net profit margin by 4% to 8%."
             }
           },
           {
@@ -64,7 +64,7 @@
             "name": "What is a healthy net profit margin for Amazon FBA private label?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Most Amazon FBA sellers aim for at least 20% to 30% net margin after landed cost, referral fees, fulfillment fees, and blended ad spend (TACOS) to absorb returns, storage fees, and seasonal CPC spikes."
+              "text": "Most Amazon FBA sellers target at least 20% to 30% net margin after landed cost, referral fees, FBA fulfillment, returns, and blended ad spend (TACOS) to stay profitable during peak Q4 CPC spikes."
             }
           }
         ]
@@ -76,24 +76,41 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="/" class="brand">BoxFitCalc</a>
+      <a href="/" class="brand"><span class="brand-dot"></span>BoxFitCalc</a>
       <div class="nav-links">
         <a href="/">Carton Packing</a>
-        <a href="/fba-profit" class="active">FBA Profit &amp; ACOS</a>
-        <a href="/container-cbm">Container &amp; Pallet</a>
+        <a href="/fba-profit" class="active">FBA Profit</a>
+        <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+        <a href="/container-cbm">Container CBM</a>
+        <a href="/volumetric-weight">Volumetric Weight</a>
       </div>
     </div>
   </nav>
 
   <main class="container">
     <header>
-      <h1>Landed Cost, Profit &amp; Break-Even ACOS Calculator</h1>
-      <p>Factor in manufacturing cost, international freight, import tariff, referral fees, FBA fulfillment, and PPC ad spend to find your true net margin, ROI, and target selling price.</p>
+      <h1>Amazon FBA Profit, Landed Cost &amp; ACOS Calculator</h1>
+      <p>Model true unit economics including manufacturing, import tariff, freight, Amazon category referral fees, FBA pick &amp; pack, returns, storage, and blended PPC (TACOS) &mdash; with live price sensitivity and CSV export.</p>
     </header>
+
+    <div id="sponsorMount"></div>
 
     <div class="grid">
       <div class="card">
-        <div class="section-title"><span>Unit Economics ($)</span></div>
+        <div class="section-title"><span>Unit Economics &amp; Cost Inputs</span></div>
+
+        <div class="input-group">
+          <label class="input-label" for="catPreset">Amazon Category Referral Fee Preset</label>
+          <select id="catPreset" onchange="applyCategoryPreset()">
+            <option value="15">Standard / Home, Kitchen, Sports, Pet, Toys (15%)</option>
+            <option value="8">Consumer Electronics / Computers (8%)</option>
+            <option value="17">Clothing &amp; Accessories / Apparel (17%)</option>
+            <option value="12">Industrial &amp; Scientific / Automotive (12%)</option>
+            <option value="16">Watches (16%)</option>
+            <option value="20">Amazon Device Accessories / Jewelry (20%)</option>
+            <option value="custom">Custom Referral Fee %</option>
+          </select>
+        </div>
 
         <div class="input-group two-col">
           <div>
@@ -119,48 +136,109 @@
 
         <div class="input-group two-col">
           <div>
-            <label class="input-label" for="refFee">Platform Referral Fee</label>
-            <div class="field"><input type="number" id="refFee" value="15" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+            <label class="input-label" for="refFee">Referral Fee</label>
+            <div class="field"><input type="number" id="refFee" value="15" min="0" step="0.5" oninput="syncCustomCat();calc()"><span>%</span></div>
           </div>
           <div>
-            <label class="input-label" for="fbaFee">Fulfillment / Pick &amp; Pack</label>
+            <label class="input-label" for="fbaFee">FBA Fulfillment Fee</label>
             <div class="field"><input type="number" id="fbaFee" value="5.40" min="0" step="0.01" oninput="calc()"><span>$</span></div>
           </div>
         </div>
 
-        <div class="input-group two-col" style="margin-bottom:0;">
+        <div class="input-group two-col">
           <div>
-            <label class="input-label" for="adPct">Est. PPC Ad Spend (TACOS)</label>
-            <div class="field"><input type="number" id="adPct" value="10" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+            <label class="input-label" for="miscFee">Storage / Prep / Placement</label>
+            <div class="field"><input type="number" id="miscFee" value="0.35" min="0" step="0.05" oninput="calc()"><span>$</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="refundPct">Return / Refund Allowance</label>
+            <div class="field"><input type="number" id="refundPct" value="3" min="0" max="50" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="adPct">Blended PPC Spend (TACOS)</label>
+            <div class="field"><input type="number" id="adPct" value="10" min="0" max="80" step="0.5" oninput="calc()"><span>%</span></div>
           </div>
           <div>
             <label class="input-label" for="targetM">Target Net Margin</label>
             <div class="field"><input type="number" id="targetM" value="25" min="1" max="80" step="1" oninput="calc()"><span>%</span></div>
           </div>
         </div>
+
+        <div class="input-group" style="margin-bottom:0;">
+          <label class="input-label" for="monthlyQty">Est. Monthly Sales Volume (for Monthly P&amp;L Projection)</label>
+          <div class="field"><input type="number" id="monthlyQty" value="300" min="1" step="10" oninput="calc()"><span>units/mo</span></div>
+        </div>
       </div>
 
       <div class="card">
-        <div class="hero-metric">
+        <div class="hero-metric" id="heroBox">
           <div class="label">NET PROFIT PER UNIT</div>
           <div class="value" id="resProfit">$0.00</div>
           <div class="sub" id="resMargin">0% Net Margin &middot; 0% ROI</div>
+          <div class="verdict-pill verdict-good" id="resVerdict">Healthy Margin</div>
         </div>
 
-        <div class="stats-grid">
+        <div class="alert-banner ok" id="ppcAlert">PPC check loading...</div>
+
+        <div class="stats-grid three-up">
           <div class="stat-box"><div class="s-label">Total Landed Cost</div><div class="s-val" id="resLanded">$0.00</div></div>
           <div class="stat-box"><div class="s-label">Break-Even ACOS</div><div class="s-val" id="resBeAcos">0%</div></div>
-          <div class="stat-box"><div class="s-label">Total Platform &amp; Ad Fees</div><div class="s-val" id="resFees">$0.00</div></div>
           <div class="stat-box"><div class="s-label" id="lblTarget">Price for 25% Margin</div><div class="s-val" id="resTargetPrice">$0.00</div></div>
+          <div class="stat-box"><div class="s-label">Amazon &amp; Misc Fees</div><div class="s-val" id="resAmzFees">$0.00</div></div>
+          <div class="stat-box"><div class="s-label">Est. Monthly Net Profit</div><div class="s-val" id="resMoProfit">$0</div></div>
+          <div class="stat-box"><div class="s-label">1-Mo Inventory Capital</div><div class="s-val" id="resCapital">$0</div></div>
+        </div>
+
+        <div class="bar-section">
+          <div class="bar-title">Selling Price Breakdown (%)</div>
+          <div class="stacked-bar" id="costBar" aria-label="Unit Cost Breakdown Bar"></div>
+          <div class="bar-legend" id="costLegend"></div>
+        </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-action primary" onclick="copyShareLink()">Copy Share Link</button>
+          <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
+          <button type="button" class="btn-action" onclick="exportCsv()">Export CSV</button>
+          <button type="button" class="btn-action" onclick="window.print()">Print / PDF</button>
+          <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
         </div>
       </div>
     </div>
 
     <section class="guide-section">
+      <h2>Live Price Sensitivity Matrix</h2>
+      <div class="guide-card">
+        <h3>How Small Price Changes Impact Your Margin, ROI &amp; Monthly Profit</h3>
+        <p>Testing a $2&ndash;$4 price adjustment often moves net profit by 30%&ndash;60% because landed cost and FBA fulfillment fees stay fixed while only percentage-based fees scale.</p>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Selling Price</th>
+                <th>Net Profit / Unit</th>
+                <th>Net Margin</th>
+                <th>ROI</th>
+                <th>Break-Even ACOS</th>
+                <th>Est. Monthly Profit</th>
+              </tr>
+            </thead>
+            <tbody id="sensitivityBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="partner-section" id="partnerStack" data-context="fba-profit"></section>
+
+    <section class="guide-section">
       <h2>FBA Profit Formulas &amp; Seller Margin Benchmarks</h2>
       <div class="guide-card">
-        <h3>How Every Metric Is Calculated</h3>
-        <p>All calculations run instantaneously in your browser using standard e-commerce unit economics formulas, including a reverse-pricing formula to help you set profitable retail prices before launching.</p>
+        <h3>Exact Unit Economics Formulas Used Above</h3>
+        <p>All calculations execute locally in your browser with full transparency so you can audit every cent before placing a supplier PO.</p>
         <div class="formula-list">
           <div class="formula-box">
             <strong>Total Landed Cost</strong>
@@ -168,7 +246,7 @@
           </div>
           <div class="formula-box">
             <strong>Break-Even ACOS</strong>
-            <code>BE-ACOS = (Price &minus; Landed &minus; Referral &minus; FBA Fee) / Price</code>
+            <code>BE-ACOS = (Price &minus; Landed &minus; Referral &minus; FBA &minus; Misc &minus; Refund) / Price</code>
           </div>
           <div class="formula-box">
             <strong>Return on Investment (ROI)</strong>
@@ -176,14 +254,14 @@
           </div>
           <div class="formula-box">
             <strong>Target Margin Selling Price</strong>
-            <code>Price = (Landed + FBA Fee) / (1 &minus; Ref% &minus; TACOS% &minus; Margin%)</code>
+            <code>Price = (Landed + FBA + Misc) / (1 &minus; Ref% &minus; TACOS% &minus; Refund% &minus; Margin%)</code>
           </div>
         </div>
       </div>
 
       <div class="guide-card">
         <h3>Healthy Amazon FBA Margin &amp; ACOS Benchmarks</h3>
-        <p>Use these practical reference ranges when vetting new products or auditing existing SKUs. Remember to leave extra buffer for FBA monthly storage, inbound placement fees, and customer return rates (typically 2%&ndash;5%).</p>
+        <p>Use these practical reference ranges when vetting private-label SKUs across different retail price brackets.</p>
         <div class="table-wrap">
           <table class="ref-table">
             <thead>
@@ -220,9 +298,13 @@
     </section>
 
     <section class="related-tools" aria-label="Related Calculators">
+      <a href="/break-even-acos" class="tool-link-card">
+        <div class="t-title">Set PPC Bids: Break-Even ACOS &amp; Max CPC Calculator &rarr;</div>
+        <div class="t-desc">Convert your break-even ACOS and listing conversion rate into exact maximum CPC bids and Target ROAS.</div>
+      </a>
       <a href="/" class="tool-link-card">
-        <div class="t-title">Reduce Freight/Unit: Master Carton Packing Calculator &rarr;</div>
-        <div class="t-desc">Optimize box orientation and cut volumetric weight to lower the freight shipping cost per unit you enter above.</div>
+        <div class="t-title">Lower Freight / Unit: Master Carton Packing Calculator &rarr;</div>
+        <div class="t-desc">Optimize 3D box orientation and cut volumetric weight to reduce the freight cost per unit in your P&amp;L.</div>
       </a>
       <a href="/container-cbm" class="tool-link-card">
         <div class="t-title">Plan Ocean Freight: Container &amp; Pallet CBM Calculator &rarr;</div>
@@ -231,22 +313,22 @@
     </section>
 
     <section class="faq">
-      <h2>Understanding Landed Cost &amp; Break-Even ACOS</h2>
+      <h2>Frequently Asked Questions</h2>
       <div class="faq-item">
         <h3>What is Break-Even ACOS?</h3>
-        <p>Break-even ACOS is your profit margin before advertising spend. If your Amazon PPC ACOS stays below this percentage, your ad-driven sales generate positive profit; if it exceeds break-even ACOS, ad sales lose money unless they drive strong organic rank lift.</p>
+        <p>Break-even ACOS is your profit margin before advertising spend. If your Amazon PPC ACOS stays below this percentage, ad-driven orders generate positive profit; above break-even ACOS, ad orders lose money unless they drive profitable organic rank lift.</p>
       </div>
       <div class="faq-item">
         <h3>How is Landed Cost calculated?</h3>
-        <p>Landed Cost = Product Manufacturing Cost + (Product Cost &times; Import Duty %) + International Freight per Unit. Including accurate customs duties and freight per unit prevents overestimating your real product margin.</p>
+        <p>Landed Cost = Product Manufacturing Cost + (Product Cost &times; Import Duty %) + International Freight per Unit. Including realistic tariffs and freight per unit prevents overestimating your true ROI.</p>
       </div>
       <div class="faq-item">
-        <h3>What is the difference between ACOS and TACOS?</h3>
-        <p>ACOS (Advertising Cost of Sales) divides ad spend by ad-attributed revenue only. TACOS (Total Advertising Cost of Sales) divides ad spend by total revenue (organic + paid). Entering your expected TACOS gives a realistic picture of blended net profit across all orders.</p>
+        <h3>Why do returns and storage fees matter so much?</h3>
+        <p>Even a 3% return rate plus $0.35/unit in monthly storage and inbound placement fees can trim 4%&ndash;5% off your net margin. Modeling them upfront gives you a realistic P&amp;L before sending inventory to FBA.</p>
       </div>
       <div class="faq-item">
-        <h3>How can I improve net margin without raising price?</h3>
-        <p>The fastest levers are reducing dimensional weight tier (FBA fee tier) and shipping cost per unit. Try adjusting product box dimensions in our <a href="/">Master Carton Packing Calculator</a> to fit more units per carton and lower freight per unit.</p>
+        <h3>How can I improve net margin without raising my selling price?</h3>
+        <p>Focus on packaging and shipping density first: trimming 1&ndash;2 cm off inner box dimensions can drop your Amazon FBA size tier and fit more units per master carton. Run your box dimensions through our <a href="/">Master Carton Packing Calculator</a> or <a href="/volumetric-weight">Volumetric Weight Calculator</a>.</p>
       </div>
     </section>
   </main>
@@ -256,12 +338,63 @@
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
       <a href="/fba-profit">FBA Profit</a>
+      <a href="/break-even-acos">ACOS &amp; Max CPC</a>
       <a href="/container-cbm">Container CBM</a>
-      <a href="/privacy">Privacy Policy &amp; About</a>
+      <a href="/volumetric-weight">Volumetric Weight</a>
+      <a href="/privacy">Privacy &amp; Disclosure</a>
     </div>
   </footer>
 
+  <script src="/monetize-config.js"></script>
   <script>
+    const FIELD_IDS = ['price', 'cogs', 'ship', 'duty', 'refFee', 'fbaFee', 'miscFee', 'refundPct', 'adPct', 'targetM', 'monthlyQty'];
+    let lastState = {};
+
+    function applyCategoryPreset() {
+      const val = document.getElementById('catPreset').value;
+      if (val !== 'custom') {
+        document.getElementById('refFee').value = val;
+        calc();
+      }
+    }
+
+    function syncCustomCat() {
+      const cur = document.getElementById('refFee').value;
+      const sel = document.getElementById('catPreset');
+      const opts = ['15', '8', '17', '12', '16', '20'];
+      sel.value = opts.includes(cur) ? cur : 'custom';
+    }
+
+    function computeMetrics(price, cogs, ship, dutyPct, refPct, fbaFee, miscFee, refundPct, adPct, targetM, monthlyQty) {
+      const landed = cogs * (1 + dutyPct) + ship;
+      const refAmt = price * refPct;
+      const adAmt = price * adPct;
+      const refundAmt = price * refundPct;
+      const amzFees = refAmt + fbaFee + miscFee;
+      const totalFees = amzFees + adAmt + refundAmt;
+      const profit = price - landed - totalFees;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      const roi = landed > 0 ? (profit / landed) * 100 : 0;
+      const profitBeforeAds = price - landed - amzFees - refundAmt;
+      const beAcos = price > 0 ? (profitBeforeAds / price) * 100 : 0;
+      const denom = 1 - refPct - adPct - refundPct - targetM;
+      const targetPrice = denom > 0 ? (landed + fbaFee + miscFee) / denom : 0;
+      const monthlyProfit = profit * monthlyQty;
+      const capital = landed * monthlyQty;
+      return { landed, refAmt, adAmt, refundAmt, amzFees, totalFees, profit, margin, roi, beAcos, targetPrice, denom, monthlyProfit, capital };
+    }
+
+    function loadFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      FIELD_IDS.forEach(id => {
+        if (params.has(id)) {
+          const num = parseFloat(params.get(id));
+          if (!isNaN(num) && num >= 0) document.getElementById(id).value = num;
+        }
+      });
+      syncCustomCat();
+    }
+
     function calc() {
       const price = +document.getElementById('price').value || 0;
       const cogs = +document.getElementById('cogs').value || 0;
@@ -269,31 +402,150 @@
       const dutyPct = (+document.getElementById('duty').value || 0) / 100;
       const refPct = (+document.getElementById('refFee').value || 0) / 100;
       const fbaFee = +document.getElementById('fbaFee').value || 0;
+      const miscFee = +document.getElementById('miscFee').value || 0;
+      const refundPct = (+document.getElementById('refundPct').value || 0) / 100;
       const adPct = (+document.getElementById('adPct').value || 0) / 100;
       const targetM = (+document.getElementById('targetM').value || 25) / 100;
+      const monthlyQty = Math.max(1, +document.getElementById('monthlyQty').value || 1);
 
-      const landed = cogs * (1 + dutyPct) + ship;
-      const refAmt = price * refPct;
-      const adAmt = price * adPct;
-      const totalFees = refAmt + fbaFee + adAmt;
-      const profit = price - landed - totalFees;
-      const margin = price > 0 ? (profit / price) * 100 : 0;
-      const roi = landed > 0 ? (profit / landed) * 100 : 0;
-      const profitBeforeAds = price - landed - refAmt - fbaFee;
-      const beAcos = price > 0 ? (profitBeforeAds / price) * 100 : 0;
+      const m = computeMetrics(price, cogs, ship, dutyPct, refPct, fbaFee, miscFee, refundPct, adPct, targetM, monthlyQty);
+      lastState = { price, cogs, ship, dutyPct, refPct, fbaFee, miscFee, refundPct, adPct, targetM, monthlyQty, m };
 
-      // Target price formula: P = (landed + fbaFee) / (1 - refPct - adPct - targetM)
-      const denom = 1 - refPct - adPct - targetM;
-      const targetPrice = denom > 0 ? (landed + fbaFee) / denom : 0;
+      document.getElementById('resProfit').textContent = (m.profit < 0 ? '-$' : '$') + Math.abs(m.profit).toFixed(2);
+      document.getElementById('resMargin').textContent = `${m.margin.toFixed(1)}% Net Margin · ${m.roi.toFixed(0)}% ROI`;
+      document.getElementById('resLanded').textContent = `$${m.landed.toFixed(2)}`;
+      document.getElementById('resBeAcos').textContent = `${m.beAcos.toFixed(1)}%`;
+      document.getElementById('resAmzFees').textContent = `$${m.amzFees.toFixed(2)}`;
+      document.getElementById('lblTarget').textContent = `Price for ${(targetM * 100).toFixed(0)}% Margin`;
+      document.getElementById('resTargetPrice').textContent = m.denom > 0 ? `$${m.targetPrice.toFixed(2)}` : 'N/A';
+      document.getElementById('resMoProfit').textContent = (m.monthlyProfit < 0 ? '-$' : '$') + Math.round(Math.abs(m.monthlyProfit)).toLocaleString();
+      document.getElementById('resCapital').textContent = '$' + Math.round(m.capital).toLocaleString();
 
-      document.getElementById('resProfit').textContent = `$${profit.toFixed(2)}`;
-      document.getElementById('resMargin').textContent = `${margin.toFixed(1)}% Net Margin · ${roi.toFixed(0)}% ROI`;
-      document.getElementById('resLanded').textContent = `$${landed.toFixed(2)}`;
-      document.getElementById('resBeAcos').textContent = `${beAcos.toFixed(1)}%`;
-      document.getElementById('resFees').textContent = `$${totalFees.toFixed(2)}`;
-      document.getElementById('lblTarget').textContent = `Price for ${(targetM*100).toFixed(0)}% Margin`;
-      document.getElementById('resTargetPrice').textContent = denom > 0 ? `$${targetPrice.toFixed(2)}` : 'N/A';
+      const heroBox = document.getElementById('heroBox');
+      const verdict = document.getElementById('resVerdict');
+      heroBox.className = 'hero-metric ' + (m.margin >= 25 ? 'is-good' : (m.margin >= 15 ? 'is-warn' : 'is-bad'));
+      if (m.profit <= 0) {
+        verdict.className = 'verdict-pill verdict-bad';
+        verdict.textContent = 'Unprofitable — Raise Price or Cut Cost';
+      } else if (m.margin < 15) {
+        verdict.className = 'verdict-pill verdict-bad';
+        verdict.textContent = 'Thin Margin (<15%) — High PPC Risk';
+      } else if (m.margin < 25) {
+        verdict.className = 'verdict-pill verdict-warn';
+        verdict.textContent = 'Moderate Margin (15%–25%) — Watch Ad Spend';
+      } else {
+        verdict.className = 'verdict-pill verdict-good';
+        verdict.textContent = 'Healthy FBA Margin (25%+)';
+      }
+
+      const ppcAlert = document.getElementById('ppcAlert');
+      const tacosVal = adPct * 100;
+      if (m.beAcos <= 0) {
+        ppcAlert.className = 'alert-banner bad';
+        ppcAlert.textContent = 'Warning: Unit loses money even before PPC ads. Increase selling price or lower landed/FBA costs first.';
+      } else if (tacosVal >= m.beAcos) {
+        ppcAlert.className = 'alert-banner bad';
+        ppcAlert.textContent = `Warning: Your blended PPC (${tacosVal.toFixed(1)}%) exceeds Break-Even ACOS (${m.beAcos.toFixed(1)}%). Ads are wiping out profit.`;
+      } else {
+        const buffer = m.beAcos - tacosVal;
+        ppcAlert.className = buffer >= 15 ? 'alert-banner ok' : 'alert-banner warn';
+        ppcAlert.textContent = `Ad Headroom: ${buffer.toFixed(1)}% margin buffer below Break-Even ACOS (${m.beAcos.toFixed(1)}%). Keep PPC ACOS under ${m.beAcos.toFixed(1)}% to profit on ad orders.`;
+      }
+
+      // Render visual stacked bar
+      const base = Math.max(price, m.landed + m.totalFees, 0.01);
+      const segs = [
+        { cls: 'seg-landed', name: 'Landed', val: m.landed },
+        { cls: 'seg-amz', name: 'Amazon Fees', val: m.amzFees },
+        { cls: 'seg-ads', name: 'PPC Ads', val: m.adAmt },
+        { cls: 'seg-misc', name: 'Returns', val: m.refundAmt },
+        { cls: 'seg-profit', name: 'Net Profit', val: Math.max(0, m.profit) }
+      ];
+      document.getElementById('costBar').innerHTML = segs
+        .map(s => `<div class="${s.cls}" style="width:${((s.val / base) * 100).toFixed(1)}%" title="${s.name}: $${s.val.toFixed(2)}"></div>`)
+        .join('');
+      document.getElementById('costLegend').innerHTML = segs
+        .map(s => `<span class="legend-item"><span class="legend-dot ${s.cls}"></span>${s.name}: $${s.val.toFixed(2)} (${price > 0 ? ((s.val / price) * 100).toFixed(0) : 0}%)</span>`)
+        .join('');
+
+      // Render 5-point price sensitivity matrix
+      const step = price >= 60 ? 5 : (price >= 20 ? 2 : 1);
+      const deltas = [-step * 2, -step, 0, step, step * 2];
+      let rows = '';
+      deltas.forEach(d => {
+        const sp = Math.max(0.99, price + d);
+        const sm = computeMetrics(sp, cogs, ship, dutyPct, refPct, fbaFee, miscFee, refundPct, adPct, targetM, monthlyQty);
+        const label = d === 0 ? 'Current Price' : (d > 0 ? `+$${d}` : `-$${Math.abs(d)}`);
+        const cls = d === 0 ? ' class="row-highlight"' : '';
+        const pStr = (sm.profit < 0 ? '-$' : '$') + Math.abs(sm.profit).toFixed(2);
+        const moStr = (sm.monthlyProfit < 0 ? '-$' : '$') + Math.round(Math.abs(sm.monthlyProfit)).toLocaleString();
+        rows += `<tr${cls}><td>${label}</td><td>$${sp.toFixed(2)}</td><td>${pStr}</td><td>${sm.margin.toFixed(1)}%</td><td>${sm.roi.toFixed(0)}%</td><td>${sm.beAcos.toFixed(1)}%</td><td>${moStr}</td></tr>`;
+      });
+      document.getElementById('sensitivityBody').innerHTML = rows;
     }
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2800);
+    }
+
+    function copyShareLink() {
+      const params = new URLSearchParams();
+      FIELD_IDS.forEach(id => params.set(id, document.getElementById(id).value));
+      const url = `${window.location.origin}/fba-profit?${params.toString()}`;
+      navigator.clipboard.writeText(url).then(() => showToast('Share link copied!'));
+    }
+
+    function copySummary() {
+      const s = lastState;
+      const txt = [
+        'BoxFitCalc Amazon FBA Profit Summary',
+        `Selling Price: $${s.price.toFixed(2)}`,
+        `Landed Cost: $${s.m.landed.toFixed(2)} (COGS $${s.cogs.toFixed(2)}, Duty ${(s.dutyPct*100).toFixed(1)}%, Freight $${s.ship.toFixed(2)})`,
+        `Amazon & Misc Fees: $${s.m.amzFees.toFixed(2)} (Referral ${(s.refPct*100).toFixed(1)}%, FBA $${s.fbaFee.toFixed(2)}, Storage/Prep $${s.miscFee.toFixed(2)})`,
+        `Returns (${(s.refundPct*100).toFixed(1)}%): $${s.m.refundAmt.toFixed(2)} | PPC (${(s.adPct*100).toFixed(1)}%): $${s.m.adAmt.toFixed(2)}`,
+        `Net Profit/Unit: $${s.m.profit.toFixed(2)} (${s.m.margin.toFixed(1)}% Margin | ${s.m.roi.toFixed(0)}% ROI)`,
+        `Break-Even ACOS: ${s.m.beAcos.toFixed(1)}%`,
+        `Est. Monthly Profit (${s.monthlyQty} units): $${Math.round(s.m.monthlyProfit).toLocaleString()}`,
+        'Calculated at https://boxfitcalc.com/fba-profit'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!'));
+    }
+
+    function exportCsv() {
+      const s = lastState;
+      const lines = [
+        ['Metric', 'Value'],
+        ['Selling Price ($)', s.price.toFixed(2)],
+        ['Product Cost EXW/FOB ($)', s.cogs.toFixed(2)],
+        ['Import Duty (%)', (s.dutyPct * 100).toFixed(1)],
+        ['Freight / Unit ($)', s.ship.toFixed(2)],
+        ['Total Landed Cost ($)', s.m.landed.toFixed(2)],
+        ['Referral Fee (%)', (s.refPct * 100).toFixed(1)],
+        ['FBA Fulfillment Fee ($)', s.fbaFee.toFixed(2)],
+        ['Storage / Prep / Placement ($)', s.miscFee.toFixed(2)],
+        ['Return Allowance (%)', (s.refundPct * 100).toFixed(1)],
+        ['Blended PPC TACOS (%)', (s.adPct * 100).toFixed(1)],
+        ['Net Profit / Unit ($)', s.m.profit.toFixed(2)],
+        ['Net Margin (%)', s.m.margin.toFixed(1)],
+        ['ROI (%)', s.m.roi.toFixed(0)],
+        ['Break-Even ACOS (%)', s.m.beAcos.toFixed(1)],
+        ['Est. Monthly Units', s.monthlyQty],
+        ['Est. Monthly Net Profit ($)', s.m.monthlyProfit.toFixed(2)],
+        ['Target Margin Price ($)', s.m.denom > 0 ? s.m.targetPrice.toFixed(2) : 'N/A']
+      ];
+      const csv = lines.map(r => r.join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'boxfitcalc-fba-profit.csv';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('CSV downloaded!');
+    }
+
+    loadFromQuery();
     calc();
   </script>
 </body>

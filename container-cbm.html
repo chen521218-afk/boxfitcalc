@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>20ft &amp; 40ft Container CBM &amp; Pallet Calculator | BoxFitCalc</title>
-  <meta name="description" content="Free ocean shipping container and pallet CBM calculator. Estimate total shipment volume, payload weight limits, and how many cartons fit in 20ft, 40ft GP, 40ft HQ containers, and US pallets.">
+  <meta name="description" content="Free ocean shipping container and pallet CBM calculator. Estimate total shipment volume, FCL vs LCL break-even, payload weight limits, and cartons per 20ft, 40ft GP, 40ft HQ, and US pallet.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://boxfitcalc.com/container-cbm">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BoxFitCalc">
   <meta property="og:title" content="20ft &amp; 40ft Container CBM &amp; Pallet Calculator | BoxFitCalc">
-  <meta property="og:description" content="Calculate shipment CBM and estimate max cartons per 20ft, 40ft GP, 40ft HQ container, and standard US 48x40 pallets.">
+  <meta property="og:description" content="Calculate shipment CBM, FCL vs LCL guidance, and max cartons per 20ft, 40ft GP, 40ft HQ container, and standard US 48x40 pallets.">
   <meta property="og:url" content="https://boxfitcalc.com/container-cbm">
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="/style.css">
@@ -30,7 +30,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free container load and pallet CBM calculator for estimating shipment volume, weight capacity, and carton counts for 20ft, 40ft GP, 40ft HQ containers, and US pallets."
+        "description": "Free container load and pallet CBM calculator for estimating shipment volume, weight capacity, FCL vs LCL threshold, and carton counts for 20ft, 40ft GP, 40ft HQ containers, and US pallets."
       },
       {
         "@type": "FAQPage",
@@ -68,11 +68,13 @@
 <body>
   <nav>
     <div class="nav-inner">
-      <a href="/" class="brand">BoxFitCalc</a>
+      <a href="/" class="brand"><span class="brand-dot"></span>BoxFitCalc</a>
       <div class="nav-links">
         <a href="/">Carton Packing</a>
-        <a href="/fba-profit">FBA Profit &amp; ACOS</a>
-        <a href="/container-cbm" class="active">Container &amp; Pallet</a>
+        <a href="/fba-profit">FBA Profit</a>
+        <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+        <a href="/container-cbm" class="active">Container CBM</a>
+        <a href="/volumetric-weight">Volumetric Weight</a>
       </div>
     </div>
   </nav>
@@ -80,8 +82,10 @@
   <main class="container">
     <header>
       <h1>Container Load &amp; Pallet CBM Calculator</h1>
-      <p>Instantly calculate total shipment CBM, gross weight, and maximum cartons per 20ft GP, 40ft GP, 40ft HQ ocean container, and standard US pallets.</p>
+      <p>Instantly calculate total shipment CBM, gross weight, FCL vs. LCL recommendation, and maximum cartons per 20ft GP, 40ft GP, 40ft HQ container, and standard US pallets.</p>
     </header>
+
+    <div id="sponsorMount"></div>
 
     <div class="grid">
       <div class="card">
@@ -121,14 +125,25 @@
           <div class="sub" id="totWt">Total Gross Weight: 0 kg</div>
         </div>
 
+        <div class="alert-banner ok" id="fclAdvice">Checking FCL vs. LCL recommendation...</div>
+
         <div class="stats-grid">
           <div class="stat-box"><div class="s-label">Est. 20ft GP (28 CBM usable)</div><div class="s-val" id="c20">0 ctns</div></div>
           <div class="stat-box"><div class="s-label">Est. 40ft GP (58 CBM usable)</div><div class="s-val" id="c40">0 ctns</div></div>
           <div class="stat-box"><div class="s-label">Est. 40ft HQ (68 CBM usable)</div><div class="s-val" id="c40hq">0 ctns</div></div>
           <div class="stat-box"><div class="s-label">US Pallet (48&times;40&times;60 in)</div><div class="s-val" id="cPal">0 ctns</div></div>
         </div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-action primary" onclick="copyShareLink()">Copy Share Link</button>
+          <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
+          <button type="button" class="btn-action" onclick="window.print()">Print / PDF</button>
+          <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
+        </div>
       </div>
     </div>
+
+    <section class="partner-section" id="partnerStack" data-context="logistics"></section>
 
     <section class="guide-section">
       <h2>Standard Shipping Container &amp; Pallet Specifications</h2>
@@ -179,11 +194,15 @@
     <section class="related-tools" aria-label="Related Calculators">
       <a href="/" class="tool-link-card">
         <div class="t-title">Optimize Carton Size: Master Carton Packing Calculator &rarr;</div>
-        <div class="t-desc">Find the highest-density inner box orientation before locking your master carton dimensions with your supplier.</div>
+        <div class="t-desc">Find the highest-density inner box orientation before locking master carton dimensions with your factory.</div>
       </a>
       <a href="/fba-profit" class="tool-link-card">
-        <div class="t-title">Check Net Profit: FBA Landed Cost &amp; ACOS Calculator &rarr;</div>
+        <div class="t-title">Check Net Profit: Amazon FBA Profit &amp; ACOS Calculator &rarr;</div>
         <div class="t-desc">Divide total container ocean freight by total units to calculate accurate landed cost, ROI, and break-even ACOS.</div>
+      </a>
+      <a href="/volumetric-weight" class="tool-link-card">
+        <div class="t-title">Compare Air vs. Ocean: Volumetric Weight Calculator &rarr;</div>
+        <div class="t-desc">Compare express air courier (/5000) and air freight (/6000) chargeable weight against ocean LCL CBM.</div>
       </a>
     </section>
 
@@ -209,13 +228,18 @@
     <div style="margin-top:8px;">
       <a href="/">Carton Packing</a>
       <a href="/fba-profit">FBA Profit</a>
+      <a href="/break-even-acos">ACOS &amp; Max CPC</a>
       <a href="/container-cbm">Container CBM</a>
-      <a href="/privacy">Privacy Policy &amp; About</a>
+      <a href="/volumetric-weight">Volumetric Weight</a>
+      <a href="/privacy">Privacy &amp; Disclosure</a>
     </div>
   </footer>
 
+  <script src="/monetize-config.js"></script>
   <script>
     let u = 'm';
+    let lastCbm = {};
+
     function setU(nu) {
       if (u === nu) return;
       u = nu;
@@ -225,6 +249,18 @@
       document.querySelectorAll('.uw').forEach(e => e.textContent = u === 'm' ? 'kg' : 'lb');
       calc();
     }
+
+    function loadParams() {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('u') === 'i') setU('i');
+      ['L', 'W', 'H', 'wt', 'qty'].forEach(id => {
+        if (p.has(id)) {
+          const v = parseFloat(p.get(id));
+          if (!isNaN(v) && v >= 0) document.getElementById(id).value = v;
+        }
+      });
+    }
+
     function calc() {
       const L = +document.getElementById('L').value || 0, W = +document.getElementById('W').value || 0, H = +document.getElementById('H').value || 0;
       const wt = +document.getElementById('wt').value || 0, qty = +document.getElementById('qty').value || 0;
@@ -234,13 +270,11 @@
       const totCbm = cbmOne * qty;
       const totWt = wt * qty;
 
-      // Account for payload caps (20ft ~21700kg, 40ft ~26500kg)
       const wtKg = u === 'm' ? wt : wt * 0.453592;
       const max20 = Math.min(Math.floor(28 / cbmOne), wtKg > 0 ? Math.floor(21700 / wtKg) : 999999);
       const max40 = Math.min(Math.floor(58 / cbmOne), wtKg > 0 ? Math.floor(26500 / wtKg) : 999999);
       const max40hq = Math.min(Math.floor(68 / cbmOne), wtKg > 0 ? Math.floor(26500 / wtKg) : 999999);
 
-      // US pallet 121.9 x 101.6 x 152.4 cm (48x40x60 in)
       const Lcm = u === 'm' ? L : L * 2.54, Wcm = u === 'm' ? W : W * 2.54, Hcm = u === 'm' ? H : H * 2.54;
       const pal1 = Math.floor(121.9/Lcm) * Math.floor(101.6/Wcm) * Math.floor(152.4/Hcm);
       const pal2 = Math.floor(121.9/Wcm) * Math.floor(101.6/Lcm) * Math.floor(152.4/Hcm);
@@ -252,7 +286,54 @@
       document.getElementById('c40').textContent = `${max40} ctns`;
       document.getElementById('c40hq').textContent = `${max40hq} ctns`;
       document.getElementById('cPal').textContent = `${maxPal} ctns`;
+
+      const fclEl = document.getElementById('fclAdvice');
+      if (totCbm < 2) {
+        fclEl.className = 'alert-banner ok';
+        fclEl.textContent = `Small Shipment (${totCbm.toFixed(2)} CBM): Compare DDP Air Freight vs. Sea LCL — LCL minimum charges (often 1–2 CBM) may make fast sea/air competitive.`;
+      } else if (totCbm < 13) {
+        fclEl.className = 'alert-banner ok';
+        fclEl.textContent = `Recommended Mode: Sea LCL Consolidation (${totCbm.toFixed(2)} CBM fills ${((totCbm / 28) * 100).toFixed(0)}% of a 20ft GP).`;
+      } else if (totCbm <= 28) {
+        fclEl.className = 'alert-banner warn';
+        fclEl.textContent = `FCL Sweet Spot (${totCbm.toFixed(2)} CBM): Request a 20ft FCL quote — above ~13–15 CBM, a dedicated 20ft container is often cheaper and faster than LCL.`;
+      } else if (totCbm <= 68) {
+        fclEl.className = 'alert-banner ok';
+        fclEl.textContent = `Recommended Mode: 40ft GP / 40ft HQ FCL (${totCbm.toFixed(2)} CBM fills ${((totCbm / 68) * 100).toFixed(0)}% of a 40ft HQ).`;
+      } else {
+        const hqCount = Math.ceil(totCbm / 68);
+        fclEl.className = 'alert-banner ok';
+        fclEl.textContent = `Multi-Container Shipment: Estimated ${hqCount} × 40ft HQ containers needed for ${totCbm.toFixed(2)} CBM.`;
+      }
+
+      lastCbm = { L, W, H, wt, qty, cbmOne, totCbm, totWt, max20, max40, max40hq, maxPal };
     }
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2800);
+    }
+
+    function copyShareLink() {
+      const p = new URLSearchParams({ u, L: document.getElementById('L').value, W: document.getElementById('W').value, H: document.getElementById('H').value, wt: document.getElementById('wt').value, qty: document.getElementById('qty').value });
+      navigator.clipboard.writeText(`${window.location.origin}/container-cbm?${p.toString()}`).then(() => showToast('Share link copied!'));
+    }
+
+    function copySummary() {
+      const c = lastCbm;
+      const lenU = u === 'm' ? 'cm' : 'in', wtU = u === 'm' ? 'kg' : 'lb';
+      const txt = [
+        'BoxFitCalc Container & Pallet CBM Summary',
+        `Carton: ${c.L}x${c.W}x${c.H} ${lenU} (${c.cbmOne.toFixed(4)} m³/ctn) | Gross Wt: ${c.wt} ${wtU}`,
+        `Shipment (${c.qty} ctns): ${c.totCbm.toFixed(2)} m³ | Total Weight: ${c.totWt.toFixed(1)} ${wtU}`,
+        `Capacity: 20ft GP = ${c.max20} ctns | 40ft GP = ${c.max40} ctns | 40ft HQ = ${c.max40hq} ctns | US Pallet = ${c.maxPal} ctns`,
+        'Calculated at https://boxfitcalc.com/container-cbm'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!'));
+    }
+
+    loadParams();
     calc();
   </script>
 </body>

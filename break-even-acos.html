@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Break-Even ACOS, Target ROAS &amp; Max CPC Calculator | BoxFitCalc</title>
+  <meta name="description" content="Free Amazon PPC break-even ACOS, target ACOS, break-even ROAS, and maximum CPC bid calculator based on your product margin and listing conversion rate.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://boxfitcalc.com/break-even-acos">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BoxFitCalc">
+  <meta property="og:title" content="Amazon Break-Even ACOS, Target ROAS &amp; Max CPC Calculator | BoxFitCalc">
+  <meta property="og:description" content="Calculate your Amazon PPC break-even ACOS, target ROAS, and exact maximum CPC bid across conversion rates from 6% to 20%.">
+  <meta property="og:url" content="https://boxfitcalc.com/break-even-acos">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Amazon Break-Even ACOS & Max CPC Calculator",
+        "url": "https://boxfitcalc.com/break-even-acos",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Free Amazon PPC calculator for Break-Even ACOS, Target ACOS, Break-Even ROAS, and Maximum CPC bids by listing conversion rate."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I calculate Max CPC from Break-Even ACOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Max Break-Even CPC equals Selling Price multiplied by Break-Even ACOS (as a decimal) multiplied by your listing Conversion Rate (CVR). Equivalently, it is your pre-ad profit per unit multiplied by CVR."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Break-Even ROAS on Amazon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Break-Even ROAS (Return on Ad Spend) is the inverse of Break-Even ACOS: 1 divided by Break-Even ACOS. For example, a 33.3% Break-Even ACOS equals a 3.0x Break-Even ROAS."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Break-Even ACOS and Target ACOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Break-Even ACOS leaves $0 profit on an ad-driven sale, while Target ACOS subtracts your desired net profit margin (for example 10% to 15%) so every ad-attributed order still generates net profit."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="/" class="brand"><span class="brand-dot"></span>BoxFitCalc</a>
+      <div class="nav-links">
+        <a href="/">Carton Packing</a>
+        <a href="/fba-profit">FBA Profit</a>
+        <a href="/break-even-acos" class="active">ACOS &amp; Max CPC</a>
+        <a href="/container-cbm">Container CBM</a>
+        <a href="/volumetric-weight">Volumetric Weight</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header>
+      <h1>Amazon Break-Even ACOS, ROAS &amp; Max CPC Calculator</h1>
+      <p>Know the exact ACOS ceiling, minimum ROAS, and maximum Sponsored Products CPC bid your Amazon product can afford without bleeding ad spend.</p>
+    </header>
+
+    <div id="sponsorMount"></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-title"><span>SKU &amp; PPC Inputs</span></div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="price">Selling Price</label>
+            <div class="field"><input type="number" id="price" value="29.99" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="landed">Total Landed Cost / Unit</label>
+            <div class="field"><input type="number" id="landed" value="9.35" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="refFee">Amazon Referral Fee</label>
+            <div class="field"><input type="number" id="refFee" value="15" min="0" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="fbaFee">FBA Fulfillment Fee</label>
+            <div class="field"><input type="number" id="fbaFee" value="5.40" min="0" step="0.01" oninput="calc()"><span>$</span></div>
+          </div>
+        </div>
+
+        <div class="input-group two-col">
+          <div>
+            <label class="input-label" for="otherFee">Storage / Returns / Misc</label>
+            <div class="field"><input type="number" id="otherFee" value="1.25" min="0" step="0.05" oninput="calc()"><span>$</span></div>
+          </div>
+          <div>
+            <label class="input-label" for="cvr">Listing Conversion Rate (CVR)</label>
+            <div class="field"><input type="number" id="cvr" value="12" min="0.5" max="100" step="0.5" oninput="calc()"><span>%</span></div>
+          </div>
+        </div>
+
+        <div class="input-group" style="margin-bottom:0;">
+          <label class="input-label" for="targetMargin">Desired Profit Margin on Ad Orders</label>
+          <div class="field"><input type="number" id="targetMargin" value="15" min="0" max="80" step="1" oninput="calc()"><span>%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-metric" id="heroBox">
+          <div class="label">BREAK-EVEN ACOS CEILING</div>
+          <div class="value" id="resBeAcos">0.0%</div>
+          <div class="sub" id="resRoas">Break-Even ROAS: 0.00x &middot; Pre-Ad Profit: $0.00/unit</div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="s-label">Target ACOS (for Profit)</div><div class="s-val" id="resTargetAcos">0.0%</div></div>
+          <div class="stat-box"><div class="s-label">Target ROAS</div><div class="s-val" id="resTargetRoas">0.00x</div></div>
+          <div class="stat-box"><div class="s-label">Max Break-Even CPC</div><div class="s-val" id="resMaxCpc">$0.00</div></div>
+          <div class="stat-box"><div class="s-label">Recommended Target CPC</div><div class="s-val" id="resTargetCpc">$0.00</div></div>
+        </div>
+
+        <div class="alert-banner ok" id="bidTip">Calculating bid guidance...</div>
+
+        <div class="action-bar">
+          <button type="button" class="btn-action primary" onclick="copyShareLink()">Copy Share Link</button>
+          <button type="button" class="btn-action" onclick="copySummary()">Copy Summary</button>
+          <button type="button" class="btn-action" onclick="window.print()">Print / PDF</button>
+          <span class="action-toast" id="actionToast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+
+    <section class="guide-section">
+      <h2>Max CPC Bid Table by Listing Conversion Rate (CVR)</h2>
+      <div class="guide-card">
+        <h3>Why Listing Conversion Rate Multiplies Your Bidding Power</h3>
+        <p>Every percentage point you gain in listing conversion rate directly raises the maximum CPC you can afford while keeping ACOS constant. Use this matrix to cap keyword bids in Amazon Sponsored Products.</p>
+        <div class="table-wrap">
+          <table class="ref-table">
+            <thead>
+              <tr>
+                <th>Conversion Rate (CVR)</th>
+                <th>Clicks per Order</th>
+                <th>Max Break-Even CPC</th>
+                <th>Target Profitable CPC</th>
+                <th>Bidding Strength</th>
+              </tr>
+            </thead>
+            <tbody id="cvrTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="partner-section" id="partnerStack" data-context="break-even-acos"></section>
+
+    <section class="guide-section">
+      <h2>Amazon PPC ACOS, ROAS &amp; CPC Formulas</h2>
+      <div class="guide-card">
+        <div class="formula-list">
+          <div class="formula-box">
+            <strong>Pre-Ad Profit / Unit</strong>
+            <code>Pre-Ad Profit = Price &minus; Landed &minus; Referral &minus; FBA &minus; Other</code>
+          </div>
+          <div class="formula-box">
+            <strong>Break-Even ACOS &amp; ROAS</strong>
+            <code>BE-ACOS = Pre-Ad Profit / Price &nbsp;|&nbsp; BE-ROAS = 1 / BE-ACOS</code>
+          </div>
+          <div class="formula-box">
+            <strong>Target ACOS</strong>
+            <code>Target ACOS = Break-Even ACOS &minus; Desired Ad Profit Margin</code>
+          </div>
+          <div class="formula-box">
+            <strong>Max Break-Even CPC</strong>
+            <code>Max CPC = Pre-Ad Profit &times; Conversion Rate (CVR)</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="related-tools" aria-label="Related Calculators">
+      <a href="/fba-profit" class="tool-link-card">
+        <div class="t-title">Full SKU P&amp;L: Amazon FBA Profit &amp; Landed Cost Calculator &rarr;</div>
+        <div class="t-desc">Break down COGS, import duties, freight, returns, monthly profit, and 5-point price sensitivity.</div>
+      </a>
+      <a href="/" class="tool-link-card">
+        <div class="t-title">Cut Landed Cost: Master Carton Packing Calculator &rarr;</div>
+        <div class="t-desc">Fit more units per carton to reduce per-unit freight and expand your Break-Even ACOS ceiling.</div>
+      </a>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <h3>How do I calculate Max CPC from Break-Even ACOS?</h3>
+        <p>Multiply your pre-ad profit per unit by your listing's conversion rate. For example, if you make $9.50 before ads and convert 12% of clicks, your break-even CPC is $9.50 &times; 0.12 = $1.14 per click.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I ever bid above my Break-Even ACOS?</h3>
+        <p>During the first 30&ndash;60 days of a product launch, sellers sometimes accept ACOS slightly above break-even on core exact-match keywords to build organic rank and reviews. Once ranked, pull bids back toward your Target CPC so blended TACOS stays profitable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is a good Amazon conversion rate (CVR)?</h3>
+        <p>Across most Amazon US categories, 10%&ndash;15% is average for competitive products, while well-optimized listings with strong reviews and clear main images often reach 18%&ndash;25%+.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 BoxFitCalc.com &middot; Free E-Commerce &amp; Logistics Calculators</p>
+    <div style="margin-top:8px;">
+      <a href="/">Carton Packing</a>
+      <a href="/fba-profit">FBA Profit</a>
+      <a href="/break-even-acos">ACOS &amp; Max CPC</a>
+      <a href="/container-cbm">Container CBM</a>
+      <a href="/volumetric-weight">Volumetric Weight</a>
+      <a href="/privacy">Privacy &amp; Disclosure</a>
+    </div>
+  </footer>
+
+  <script src="/monetize-config.js"></script>
+  <script>
+    const ACOS_IDS = ['price', 'landed', 'refFee', 'fbaFee', 'otherFee', 'cvr', 'targetMargin'];
+    let lastAcos = {};
+
+    function loadParams() {
+      const p = new URLSearchParams(window.location.search);
+      ACOS_IDS.forEach(id => {
+        if (p.has(id)) {
+          const v = parseFloat(p.get(id));
+          if (!isNaN(v) && v >= 0) document.getElementById(id).value = v;
+        }
+      });
+    }
+
+    function calc() {
+      const price = +document.getElementById('price').value || 0;
+      const landed = +document.getElementById('landed').value || 0;
+      const refPct = (+document.getElementById('refFee').value || 0) / 100;
+      const fbaFee = +document.getElementById('fbaFee').value || 0;
+      const otherFee = +document.getElementById('otherFee').value || 0;
+      const cvrPct = +document.getElementById('cvr').value || 0;
+      const targetMarginPct = +document.getElementById('targetMargin').value || 0;
+
+      const preAdProfit = price - landed - (price * refPct) - fbaFee - otherFee;
+      const beAcos = price > 0 ? (preAdProfit / price) * 100 : 0;
+      const beRoas = preAdProfit > 0 ? price / preAdProfit : 0;
+      const targetAcos = Math.max(0, beAcos - targetMarginPct);
+      const targetRoas = targetAcos > 0 ? 100 / targetAcos : 0;
+      const cvr = cvrPct / 100;
+      const maxCpc = Math.max(0, preAdProfit * cvr);
+      const targetCpc = Math.max(0, (price * (targetAcos / 100)) * cvr);
+
+      lastAcos = { price, landed, refPct, fbaFee, otherFee, cvrPct, targetMarginPct, preAdProfit, beAcos, beRoas, targetAcos, targetRoas, maxCpc, targetCpc };
+
+      document.getElementById('resBeAcos').textContent = `${beAcos.toFixed(1)}%`;
+      document.getElementById('resRoas').textContent = `Break-Even ROAS: ${beRoas > 0 ? beRoas.toFixed(2) + 'x' : 'N/A'} · Pre-Ad Profit: $${preAdProfit.toFixed(2)}/unit`;
+      document.getElementById('resTargetAcos').textContent = targetAcos > 0 ? `${targetAcos.toFixed(1)}%` : '0.0%';
+      document.getElementById('resTargetRoas').textContent = targetRoas > 0 ? `${targetRoas.toFixed(2)}x` : 'N/A';
+      document.getElementById('resMaxCpc').textContent = `$${maxCpc.toFixed(2)}`;
+      document.getElementById('resTargetCpc').textContent = `$${targetCpc.toFixed(2)}`;
+
+      const heroBox = document.getElementById('heroBox');
+      const tip = document.getElementById('bidTip');
+      if (beAcos <= 0) {
+        heroBox.className = 'hero-metric is-bad';
+        tip.className = 'alert-banner bad';
+        tip.textContent = 'No PPC headroom: Pre-ad profit is $0 or negative. Raise selling price or reduce product/FBA costs before running ads.';
+      } else if (targetAcos <= 0) {
+        heroBox.className = 'hero-metric is-warn';
+        tip.className = 'alert-banner warn';
+        tip.textContent = `Break-Even ACOS (${beAcos.toFixed(1)}%) is lower than your desired ad profit margin (${targetMarginPct.toFixed(0)}%). Lower desired margin or increase retail price.`;
+      } else {
+        heroBox.className = beAcos >= 30 ? 'hero-metric is-good' : 'hero-metric is-warn';
+        tip.className = beAcos >= 30 ? 'alert-banner ok' : 'alert-banner warn';
+        tip.textContent = `Bidding Rule at ${cvrPct.toFixed(1)}% CVR: Keep profitable scale bids around $${targetCpc.toFixed(2)} CPC (Target ACOS ${targetAcos.toFixed(1)}%) and cap launch bids near $${maxCpc.toFixed(2)} CPC.`;
+      }
+
+      const cvrSteps = [6, 8, 10, 12, 15, 20];
+      if (!cvrSteps.includes(Math.round(cvrPct)) && cvrPct > 0) {
+        cvrSteps.push(cvrPct);
+        cvrSteps.sort((a, b) => a - b);
+      }
+      let rows = '';
+      cvrSteps.forEach(c => {
+        const isCurrent = Math.abs(c - cvrPct) < 0.05;
+        const clicks = (100 / c).toFixed(1);
+        const mCpc = Math.max(0, preAdProfit * (c / 100));
+        const tCpc = Math.max(0, (price * (targetAcos / 100)) * (c / 100));
+        const strength = c >= 15 ? 'Strong' : (c >= 10 ? 'Average' : 'Needs Listing Optimization');
+        rows += `<tr${isCurrent ? ' class="row-highlight"' : ''}><td>${c}%${isCurrent ? ' (Yours)' : ''}</td><td>${clicks}</td><td>$${mCpc.toFixed(2)}</td><td>$${tCpc.toFixed(2)}</td><td>${strength}</td></tr>`;
+      });
+      document.getElementById('cvrTableBody').innerHTML = rows;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('actionToast');
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ''; }, 2800);
+    }
+
+    function copyShareLink() {
+      const p = new URLSearchParams();
+      ACOS_IDS.forEach(id => p.set(id, document.getElementById(id).value));
+      navigator.clipboard.writeText(`${window.location.origin}/break-even-acos?${p.toString()}`).then(() => showToast('Share link copied!'));
+    }
+
+    function copySummary() {
+      const a = lastAcos;
+      const txt = [
+        'BoxFitCalc Amazon Break-Even ACOS & Max CPC Summary',
+        `Selling Price: $${a.price.toFixed(2)} | Pre-Ad Profit: $${a.preAdProfit.toFixed(2)}`,
+        `Break-Even ACOS: ${a.beAcos.toFixed(1)}% (ROAS ${a.beRoas > 0 ? a.beRoas.toFixed(2) + 'x' : 'N/A'})`,
+        `Target ACOS (${a.targetMarginPct}% Ad Margin): ${a.targetAcos.toFixed(1)}% (ROAS ${a.targetRoas > 0 ? a.targetRoas.toFixed(2) + 'x' : 'N/A'})`,
+        `At ${a.cvrPct}% CVR -> Max Break-Even CPC: $${a.maxCpc.toFixed(2)} | Target CPC: $${a.targetCpc.toFixed(2)}`,
+        'Calculated at https://boxfitcalc.com/break-even-acos'
+      ].join('\n');
+      navigator.clipboard.writeText(txt).then(() => showToast('Summary copied!'));
+    }
+
+    loadParams();
+    calc();
+  </script>
+</body>
+</html>
